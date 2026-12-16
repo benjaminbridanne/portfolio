@@ -657,21 +657,59 @@
          (les valeurs écrites ici servent seulement sans JavaScript)
          ============================================================= -->
     <div class="projects-filters" role="group" aria-label="Filtrer par thématique">
-      <button type="button" class="filter-link" data-filter="tout" aria-pressed="true">Tout (<span class="filter-count">11</span>)</button>
-      <button type="button" class="filter-link" data-filter="graphisme" aria-pressed="false">Graphisme (<span class="filter-count">6</span>)</button>
+      <button type="button" class="filter-link" data-filter="tout" aria-pressed="true">Tout (<span class="filter-count">12</span>)</button>
+      <button type="button" class="filter-link" data-filter="graphisme" aria-pressed="false">Graphisme (<span class="filter-count">7</span>)</button>
       <button type="button" class="filter-link" data-filter="site-web" aria-pressed="false">Site web (<span class="filter-count">4</span>)</button>
-      <button type="button" class="filter-link" data-filter="identite-visuelle" aria-pressed="false">Identité visuelle (<span class="filter-count">7</span>)</button>
-      <button type="button" class="filter-link" data-filter="reseaux-sociaux" aria-pressed="false">Réseaux sociaux (<span class="filter-count">3</span>)</button>
+      <button type="button" class="filter-link" data-filter="identite-visuelle" aria-pressed="false">Identité visuelle (<span class="filter-count">8</span>)</button>
+      <button type="button" class="filter-link" data-filter="reseaux-sociaux" aria-pressed="false">Réseaux sociaux (<span class="filter-count">4</span>)</button>
       <button type="button" class="filter-link" data-filter="montage-video" aria-pressed="false">Montage vidéo (<span class="filter-count">1</span>)</button>
     </div>
     <p class="sr-only" id="filter-status" aria-live="polite"></p>
 
     <!-- =============================================================
-         GRILLE DES 10 PROJETS (ordre de la numérotation des pages)
+         GRILLE DES 12 PROJETS (ordre de la numérotation des pages)
          ============================================================= -->
     <section class="projects-grid" id="projects-grid" aria-label="Liste des projets">
 
-      <!-- ========== PROJET 01 · La Coopérative ÉcoHabitat ========== -->
+      <!-- ========== PROJET 01 · Papi Restaurant ========== -->
+      <article class="card project-card project-card--link" data-categories="site-web identite-visuelle">
+        <div class="project-thumb">
+          <img src="Images/couverture_projet_papi_restaurant.webp"
+            alt="Salle du restaurant Papi, avec le logo de l’établissement en surimpression" width="1600" height="1200" />
+        </div>
+        <div class="project-info">
+          <p class="project-tags">Site web, Identité visuelle</p>
+          <h2 class="project-name">Papi Restaurant</h2>
+          <p class="project-summary">Chef de projet d'une équipe de cinq&nbsp;: audit de la présence en ligne d'un
+            restaurant et maquettes de son futur site.</p>
+          <div class="project-meta">
+            <span class="project-context">Restaurant, Toulouse</span>
+          </div>
+        </div>
+        <a href="/projet-papi-restaurant" class="card-link-overlay" aria-label="Voir le projet Papi Restaurant"></a>
+      </article>
+
+      <!-- ========== PROJET 02 · Marge Libre ========== -->
+      <article class="card project-card project-card--link"
+        data-categories="reseaux-sociaux identite-visuelle graphisme">
+        <div class="project-thumb">
+          <img src="Images/marge-libre-vignette.webp"
+            alt="Trois visuels Marge Libre sur fond bleu : deux publications roses et une épingle jaune" width="1600"
+            height="900" />
+        </div>
+        <div class="project-info">
+          <p class="project-tags">Réseaux sociaux, Identité visuelle, Graphisme</p>
+          <h2 class="project-name">Marge Libre</h2>
+          <p class="project-summary">Les templates réseaux sociaux d'une papeterie et son premier mois de publications,
+            avant l'ouverture.</p>
+          <div class="project-meta">
+            <span class="project-context">Papeterie, Bourgoin-Jallieu</span>
+          </div>
+        </div>
+        <a href="/projet-marge-libre" class="card-link-overlay" aria-label="Voir le projet Marge Libre"></a>
+      </article>
+
+      <!-- ========== PROJET 03 · La Coopérative ÉcoHabitat ========== -->
       <article class="card project-card project-card--link"
         data-categories="site-web identite-visuelle">
         <div class="project-thumb">
@@ -692,13 +730,13 @@
           aria-label="Voir le projet La Coopérative ÉcoHabitat"></a>
       </article>
 
-      <!-- ========== PROJET 02 · Zeste & Miette ========== -->
+      <!-- ========== PROJET 04 · Zeste & Miette ========== -->
       <article class="card project-card project-card--link"
         data-categories="identite-visuelle reseaux-sociaux graphisme">
         <div class="project-thumb">
           <img class="thumb-zeste" src="Images/couverture-zeste-miette.webp"
             alt="Identité Zeste &amp; Miette : le logo et les trois sachets de la gamme sur fond crème" width="1600"
-            height="900" />
+            height="900" loading="lazy" />
         </div>
         <div class="project-info">
           <p class="project-tags">Identité visuelle, Réseaux sociaux, Graphisme</p>
@@ -712,26 +750,7 @@
         <a href="/projet-zeste-miette" class="card-link-overlay" aria-label="Voir le projet Zeste &amp; Miette"></a>
       </article>
 
-      <!-- ========== PROJET 03 · Papi Restaurant ========== -->
-      <article class="card project-card project-card--link" data-categories="site-web identite-visuelle">
-        <div class="project-thumb">
-          <img src="Images/couverture_projet_papi_restaurant.webp"
-            alt="Salle du restaurant Papi, avec le logo de l’établissement en surimpression" width="1600" height="1200"
-            loading="lazy" />
-        </div>
-        <div class="project-info">
-          <p class="project-tags">Site web, Identité visuelle</p>
-          <h2 class="project-name">Papi Restaurant</h2>
-          <p class="project-summary">Chef de projet d'une équipe de cinq&nbsp;: audit de la présence en ligne d'un
-            restaurant et maquettes de son futur site.</p>
-          <div class="project-meta">
-            <span class="project-context">Restaurant, Toulouse</span>
-          </div>
-        </div>
-        <a href="/projet-papi-restaurant" class="card-link-overlay" aria-label="Voir le projet Papi Restaurant"></a>
-      </article>
-
-      <!-- ========== PROJET 04 · ZIG ========== -->
+      <!-- ========== PROJET 05 · ZIG ========== -->
       <article class="card project-card project-card--link" data-categories="identite-visuelle graphisme">
         <div class="project-thumb">
           <img src="Images/zig-vignette.webp"
@@ -750,7 +769,7 @@
         <a href="/projet-zig" class="card-link-overlay" aria-label="Voir le projet ZIG"></a>
       </article>
 
-      <!-- ========== PROJET 05 · Médiathèque de Saint-Nazaire ========== -->
+      <!-- ========== PROJET 06 · Médiathèque de Saint-Nazaire ========== -->
       <article class="card project-card project-card--link" data-categories="identite-visuelle graphisme">
         <div class="project-thumb">
           <img src="Images/couverture_projet_culturelle.webp"
@@ -770,7 +789,7 @@
           aria-label="Voir le projet Médiathèque de Saint-Nazaire"></a>
       </article>
 
-      <!-- ========== PROJET 06 · La Place des Matériaux ========== -->
+      <!-- ========== PROJET 07 · La Place des Matériaux ========== -->
       <article class="card project-card project-card--link"
         data-categories="graphisme site-web identite-visuelle reseaux-sociaux">
         <div class="project-thumb">
@@ -791,7 +810,7 @@
           aria-label="Voir le projet La Place des Matériaux"></a>
       </article>
 
-      <!-- ========== PROJET 07 · Handi Tolosa ========== -->
+      <!-- ========== PROJET 08 · Handi Tolosa ========== -->
       <article class="card project-card project-card--link" data-categories="reseaux-sociaux">
         <div class="project-thumb">
           <img src="Images/couverture_projet_handi_tolosa.webp"
@@ -810,7 +829,7 @@
         <a href="/projet-handi-tolosa" class="card-link-overlay" aria-label="Voir le projet Handi Tolosa"></a>
       </article>
 
-      <!-- ========== PROJET 08 · Défi de montage YouTube ========== -->
+      <!-- ========== PROJET 09 · Défi de montage YouTube ========== -->
       <article class="card project-card project-card--link" data-categories="montage-video">
         <div class="project-thumb">
           <img src="Images/couverture-montage-TiboInShape.webp"
@@ -829,7 +848,7 @@
           aria-label="Voir le projet Montage vidéo : défi de montage YouTube"></a>
       </article>
 
-      <!-- ========== PROJET 09 · Le Trait d’Union ========== -->
+      <!-- ========== PROJET 10 · Le Trait d’Union ========== -->
       <article class="card project-card project-card--link" data-categories="graphisme">
         <div class="project-thumb">
           <img src="Images/couverture_projet_trait_union.webp"
@@ -848,7 +867,7 @@
         <a href="/projet-trait-union" class="card-link-overlay" aria-label="Voir le projet Le Trait d’Union"></a>
       </article>
 
-      <!-- ========== PROJET 10 · Festival SOUND ========== -->
+      <!-- ========== PROJET 11 · Festival SOUND ========== -->
       <article class="card project-card project-card--link" data-categories="graphisme identite-visuelle">
         <div class="project-thumb">
           <img src="Images/couverture_projet_sound.webp"
@@ -867,7 +886,7 @@
         <a href="/projet-festival-sound" class="card-link-overlay" aria-label="Voir le projet Festival SOUND"></a>
       </article>
 
-      <!-- ========== PROJET 11 · Groenland, l’eldorado numérique ========== -->
+      <!-- ========== PROJET 12 · Groenland, l’eldorado numérique ========== -->
       <article class="card project-card project-card--link" data-categories="site-web">
         <div class="project-thumb">
           <img src="Images/couverture_projet_groenland.webp"
