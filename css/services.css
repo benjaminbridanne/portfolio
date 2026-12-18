@@ -1,10 +1,3 @@
-/* =========================================================
-   SERVICES - mise en page de services.html
-   Chargé après css/commun.css : les titres sont préfixés par
-   .svc-grid pour l'emporter sur la règle commune des h1/h2.
-   Tokens de la page (--svc-fond, --svc-tag-*, --accent...) :
-   <style> de services.html, en clair et en sombre.
-   ========================================================= */
 
 .svc-grid {
   position: relative;
@@ -17,7 +10,6 @@
   padding: 8px 24px 56px;
 }
 
-/* Titres : Mona Sans Expanded, approche légèrement serrée */
 .svc-grid :is(h1, h2, h3, .svc-tab-num, .svc-step-num) {
   font-family: var(--font-titre);
   letter-spacing: -0.02em;
@@ -28,7 +20,6 @@
   line-height: 1.08;
 }
 
-/* Liens dans le texte */
 .svc-seen a,
 .svc-combo-more {
   color: var(--blue-ink);
@@ -41,7 +32,6 @@
   text-decoration-thickness: 2px;
 }
 
-/* Notes manuscrites (.note-main de marque.css) */
 .svc-grid .note-main {
   color: var(--accent);
 }
@@ -50,9 +40,6 @@
   font-size: 40px;
 }
 
-/* =========================================================
-   BOUTONS : pilule, 48 px de haut
-   ========================================================= */
 .svc-btn {
   display: inline-flex;
   align-items: center;
@@ -78,9 +65,6 @@
   border-radius: 999px;
 }
 
-/* =========================================================
-   INTRODUCTION : 7/12 + 5/12
-   ========================================================= */
 .svc-intro {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -188,14 +172,11 @@
   font-weight: 600;
 }
 
-/* =========================================================
-   SÉLECTEUR DE SERVICES
-   ========================================================= */
 .svc-picker {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  margin-top: 36px; /* 50 px avec l'écart de 14 px */
+  margin-top: 36px;
 }
 
 .svc-section-head {
@@ -215,7 +196,6 @@
   padding-bottom: 4px;
 }
 
-/* ---------- Barre d'onglets ---------- */
 .svc-tabs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -276,10 +256,6 @@
   color: var(--papier);
 }
 
-/* ---------- Panneaux ----------
-   Sans JavaScript : les six panneaux en liste.
-   Avec (.is-tabs) : superposés dans la même cellule, le plus haut
-   fixe la hauteur, donc rien ne bouge d'un onglet à l'autre. */
 .svc-panels {
   display: grid;
   gap: var(--gap);
@@ -303,7 +279,6 @@
   transition: opacity 200ms var(--ease), visibility 0s 200ms;
 }
 
-/* ---------- Zone visuelle ---------- */
 .svc-visual {
   --pad: 32px;
   position: relative;
@@ -318,7 +293,6 @@
   gap: 18px;
 }
 
-/* Images entières, jamais déformées ni recadrées */
 .svc-shot {
   width: 100%;
   height: 100%;
@@ -348,7 +322,6 @@
   grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
-/* Réseaux sociaux : post, story dans un téléphone, post */
 .svc-visual--reseaux {
   display: flex;
   align-items: center;
@@ -364,7 +337,6 @@
   object-fit: contain;
 }
 
-/* Cadre de téléphone (réseaux sociaux et sites web) */
 .svc-phone {
   overflow: hidden;
   border: 8px solid var(--encre);
@@ -385,7 +357,6 @@
   aspect-ratio: 9 / 16;
 }
 
-/* Sites web : fenêtre de navigateur et téléphone par-dessus */
 .svc-visual--sites {
   inset: 0;
   display: block;
@@ -435,7 +406,6 @@
   aspect-ratio: 390 / 844;
 }
 
-/* ---------- Zone texte ---------- */
 .svc-body {
   display: flex;
   flex-direction: column;
@@ -519,11 +489,8 @@
   color: var(--text-secondary);
 }
 
-/* =========================================================
-   COMMENT ÇA SE PASSE
-   ========================================================= */
 .svc-steps {
-  margin-top: 36px; /* 50 px avec l'écart de 14 px */
+  margin-top: 36px;
   padding: 48px;
   border-radius: var(--radius);
   background: var(--svc-fond);
@@ -568,9 +535,6 @@
   margin-top: 12px;
 }
 
-/* =========================================================
-   APPEL À L'ACTION : aplat bleu
-   ========================================================= */
 .svc-cta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -632,9 +596,6 @@
   outline-color: var(--papier);
 }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
 @media (max-width: 1100px) {
   .svc-tabs {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -1,17 +1,8 @@
-/* =========================================================
-   MARQUE BRIEF & BOLD - palette, police manuscrite, note Caveat
-   Chargé par toutes les pages, avant leur <style> : les tokens
-   de chaque page (--bg, --text, --card-border...) pointent ici.
-   Aucune autre teinte n'est autorisée sur le site.
-   Proportions : 60 % blanc, 30 % encre, 10 % bleu.
-   ========================================================= */
 :root {
-  /* Couleurs de base */
   --papier: #FFFFFF;
   --encre: #0B0D12;
   --bleu: #0A6CFF;
 
-  /* Couleurs d'interface */
   --encre-douce: #555D6E;
   --bleu-fonce: #0852C7;
   --bleu-pale: #E8F0FF;
@@ -19,7 +10,6 @@
   --succes: #16794A;
   --erreur: #C8281E;
 
-  /* Gamme bleue */
   --bleu-100: #E8F0FF;
   --bleu-200: #C7DBFF;
   --bleu-300: #94BAFF;
@@ -30,33 +20,21 @@
   --bleu-800: #06347C;
   --bleu-900: #052451;
 
-  /* Aplats et boutons bleus : texte blanc sur #0A6CFF = 4,56:1.
-     Le texte secondaire y reste en Papier (Bleu 100 n'atteint que 3,99:1). */
   --aplat-bleu: var(--bleu);
   --aplat-bleu-survol: var(--bleu-600);
 
-  /* Voiles et ombres : transparences d'Encre uniquement */
   --voile-encre: rgba(11, 13, 18, 0.86);
   --ombre-encre: rgba(11, 13, 18, 0.14);
 
-  /* Cartes en mode sombre, deux variantes possibles :
-     A (active) : fond Bleu 900, bordure Bleu 900
-     B          : fond Encre, bordure Bleu 800 */
   --carte-sombre: var(--bleu-900);
   --carte-sombre-bord: var(--bleu-900);
 }
 
-/* Variante B des cartes sombres : ajouter data-cartes="encre" sur <html> */
 :root[data-cartes="encre"] {
   --carte-sombre: var(--encre);
   --carte-sombre-bord: var(--bleu-800);
 }
 
-/* =========================================================
-   POLICE DES TITRES : Mona Sans Expanded 800 et 900
-   github.com/github/mona-sans, licence SIL OFL (fonts/OFL-mona-sans.txt).
-   Sous-ensemble latin (pyftsubset) : 23 Ko par graisse.
-   ========================================================= */
 @font-face {
   font-family: "Mona Sans Expanded";
   font-style: normal;
@@ -76,8 +54,6 @@
 :root {
   --font-titre: "Mona Sans Expanded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Échelle typographique (px) : 13, 17, 23, 30, 40, 54, 72.
-     Paliers responsives : valeur desktop, puis mobile sous 720 px. */
   --fs-23-17: 23px;
   --fs-30-23: 30px;
   --fs-40-30: 40px;
@@ -95,9 +71,6 @@
   }
 }
 
-/* =========================================================
-   POLICE MANUSCRITE : Caveat 600, sous-ensemble latin auto-hébergé
-   ========================================================= */
 @font-face {
   font-family: "Caveat";
   font-style: normal;
@@ -106,11 +79,6 @@
   src: url("../fonts/caveat-600-latin.woff2") format("woff2");
 }
 
-/* =========================================================
-   NOTE MANUSCRITE : la « voix Brief »
-   Une seule par page, six mots au plus, au-dessus du titre
-   qu'elle introduit. Jamais sous 30 px, jamais hors de son bloc.
-   ========================================================= */
 .note-main {
   display: block;
   max-width: 100%;

@@ -1,10 +1,3 @@
-/* =========================================================
-   FICHES PROJET : composants partagés
-   Bloc d'infos (sous le chapeau), résultat chiffré et appel
-   à l'action (avant la navigation entre projets).
-   Dépend des tokens de chaque fiche : --pill-bg, --pill-border,
-   --eyebrow, --text, --text-secondary, --radius-sm, --gap.
-   ========================================================= */
 [data-theme="light"] {
   --fiche-accent: var(--bleu);
   --fiche-accent-shadow: var(--ombre-encre);
@@ -15,7 +8,6 @@
   --fiche-accent-shadow: var(--ombre-encre);
 }
 
-/* ---------- Bloc d'infos ---------- */
 .project-facts {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -41,8 +33,6 @@
   line-height: 1.45;
 }
 
-/* Le bloc d'infos allonge la présentation : sur ordinateur, le visuel
-   voisin suit sa hauteur au lieu de garder son format fixe */
 @media (min-width: 1101px) {
   .project-grid > .card--hero-visual {
     align-self: stretch;
@@ -63,7 +53,6 @@
   text-underline-offset: 3px;
 }
 
-/* ---------- Appel à l'action ---------- */
 .card--cta {
   grid-column: 1 / -1;
   display: flex;
@@ -111,7 +100,6 @@
   }
 }
 
-/* Écrans très étroits : libellé au-dessus de sa valeur */
 @media (max-width: 400px) {
   .project-facts {
     grid-template-columns: 1fr;
@@ -129,24 +117,12 @@
   }
 }
 
-/* =========================================================
-   GABARIT ÉTUDE DE CAS (classes cs-)
-   Quatre rangées sur une grille de 12 colonnes :
-   1. présentation + visuel (6 / 6)
-   2. défi, réponse, résultats (4 / 4 / 4)
-   3. citation + quatre supports (4 / 2 / 2 / 2 / 2)
-   4. appel à l'action + navigation entre projets (6 / 6)
-   Les sélecteurs portent deux classes quand il le faut : la règle
-   .card > * de chaque fiche est déclarée après ce fichier.
-   ========================================================= */
 :root {
-  /* Même bleu plein que la carte profil de l'accueil (blanc 4,56:1) */
   --cs-cta-bg: var(--aplat-bleu);
   --cs-cta-text-soft: var(--papier);
   --cs-available: var(--succes);
 }
 
-/* ---------- Grille ---------- */
 .cs-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -164,8 +140,6 @@
   grid-column: span 4;
 }
 
-/* Défi et réponse côte à côte ; les chiffres prennent toute la largeur,
-   pour que le grand chiffre garde ses 96 px */
 .cs-step:not(.cs-results) {
   grid-column: span 6;
 }
@@ -183,7 +157,6 @@
   margin-top: 0;
 }
 
-/* ---------- Rangée 1 : présentation ---------- */
 .card.cs-intro {
   display: flex;
   flex-direction: column;
@@ -229,7 +202,6 @@
   line-height: 1.4;
 }
 
-/* ---------- Rangée 1 : visuel ---------- */
 .card.cs-visual {
   min-height: 340px;
   padding: 0;
@@ -247,7 +219,6 @@
   transition: transform var(--transition-med);
 }
 
-/* ---------- Rangée 2 : défi, réponse, résultats ---------- */
 .card.cs-step {
   display: flex;
   flex-direction: column;
@@ -286,7 +257,6 @@
   line-height: 1.55;
 }
 
-/* Cartes pleine largeur (tablette, 900 à 1100 px) : lignes de 75 signes au plus */
 .cs-grid p {
   max-width: 75ch;
 }
@@ -331,7 +301,6 @@
   font-weight: 600;
 }
 
-/* ---------- Rangée 3 : citation et supports ---------- */
 .card.cs-quote {
   display: flex;
   flex-direction: column;
@@ -370,9 +339,6 @@
   letter-spacing: 0.1em;
 }
 
-/* Ratio exact des fichiers (2536 x 3602) : aucune affiche n'est recadrée.
-   align-self: start, car une rangée plus haute que l'affiche (citation voisine
-   entre 1100 et 1220 px) l'élargissait au point de chevaucher la suivante. */
 .card.cs-poster {
   aspect-ratio: 2536 / 3602;
   align-self: start;
@@ -386,7 +352,6 @@
   transform: scale(1.03);
 }
 
-/* ---------- Rangée 4 : appel à l'action ---------- */
 .card.cs-cta {
   display: flex;
   align-items: center;
@@ -439,18 +404,15 @@
   outline-color: var(--papier);
 }
 
-/* Cibles tactiles d'au moins 44px pour les boutons posés sur les visuels */
 .cs-grid .hero-action,
 .cs-cta-link {
   min-height: 44px;
 }
 
-/* ---------- Ligne d'infos à trois colonnes ---------- */
 .cs-facts--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* ---------- Carte sombre : phrase forte et étiquettes ---------- */
 .cs-statement {
   font-size: var(--fs-30-23);
   font-weight: 700;
@@ -458,7 +420,6 @@
   line-height: 1.1;
 }
 
-/* ---------- Liste à coches ---------- */
 .cs-checks {
   list-style: none;
   display: flex;
@@ -490,7 +451,6 @@
   font-weight: 600;
 }
 
-/* ---------- Méthode : carte pleine largeur et étapes ---------- */
 .card.cs-method {
   grid-column: 1 / -1;
   display: flex;
@@ -547,7 +507,6 @@
   color: var(--text-secondary);
 }
 
-/* ---------- Galerie en rangée (hauteur fixe) ---------- */
 .cs-mosaic--row .card.cs-media {
   height: 380px;
   aspect-ratio: auto;
@@ -557,7 +516,6 @@
   grid-column: span 2;
 }
 
-/* ---------- Deux boutons posés sur le visuel ---------- */
 .cs-visual > .cs-actions {
   position: absolute;
   right: 16px;
@@ -587,12 +545,10 @@
   border-color: rgba(11, 13, 18, 0.16);
 }
 
-/* Anneau sombre sous le contour blanc : le focus reste visible sur la pastille claire */
 .cs-actions .hero-action--light:focus-visible {
   box-shadow: 0 0 0 3px var(--encre);
 }
 
-/* ---------- Galerie latérale (2/3 de la largeur, 3 colonnes) ---------- */
 .cs-grid > .cs-mosaic--side {
   grid-column: span 8;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -608,7 +564,6 @@
   aspect-ratio: auto;
 }
 
-/* ---------- Avant / Après : paires de pages A4 ---------- */
 .card.cs-compare {
   grid-column: 1 / -1;
   display: flex;
@@ -650,7 +605,6 @@
   margin: 0;
 }
 
-/* Format A4 sans recadrage : la page entière reste visible */
 .cs-compare-media {
   position: relative;
   aspect-ratio: 210 / 297;
@@ -691,7 +645,6 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  /* Encre douce : visible en clair comme en sombre */
   background: var(--encre-douce);
 }
 
@@ -704,12 +657,10 @@
   background: var(--fiche-accent);
 }
 
-/* Document paysage dans une case haute : on garde le titre et la première colonne */
 .cs-media > .cs-img.cs-img--start {
   object-position: left top;
 }
 
-/* ---------- Galerie en mosaïque (4 colonnes, 2 lignes) ---------- */
 .cs-mosaic {
   grid-column: 1 / -1;
   display: grid;
@@ -740,12 +691,10 @@
   object-position: center;
 }
 
-/* Visuels verticaux : on montre le haut du document */
 .cs-media > .cs-img--top {
   object-position: top;
 }
 
-/* Étiquette décorative : le clic traverse vers l'agrandissement */
 .cs-media > .cs-media-label {
   position: absolute;
   left: 12px;
@@ -762,14 +711,12 @@
   pointer-events: none;
 }
 
-/* Bouton « Ouvrir » en haut à droite : jamais sur l'étiquette */
 .cs-media > .hero-action {
   top: 12px;
   right: 12px;
   bottom: auto;
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .cs-intro,
   .cs-visual,
@@ -792,8 +739,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Les deux visuels verticaux partagent seuls leur ligne :
-     ils prennent un format portrait au lieu de s'étirer sur deux lignes vides */
   .card.cs-media--tall {
     grid-row: auto;
     aspect-ratio: 3 / 4;
@@ -808,18 +753,15 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Les deux groupes s'empilent, chaque paire reste côte à côte */
   .cs-compare-groups {
     grid-template-columns: 1fr;
   }
 
-  /* La charte occupe toute la largeur : elle garde son format paysage */
   .cs-mosaic--row .card.cs-media--wide {
     height: auto;
     aspect-ratio: 61 / 40;
   }
 
-  /* Le visuel n'a plus de voisin à suivre : il reprend son format */
   .card.cs-visual {
     min-height: 0;
     aspect-ratio: 1827 / 960;
@@ -906,7 +848,6 @@
   }
 }
 
-/* ---------- Problématique en encadré ---------- */
 .cs-question {
   padding-left: 16px;
   border-left: 2px solid var(--bleu);
@@ -916,11 +857,9 @@
   color: var(--text);
 }
 
-/* ---------- Pastille accent à côté d'un titre ---------- */
 .cs-badge {
   display: inline-flex;
   align-items: center;
-  /* Information écrite en texte, pas en pilule */
   color: var(--bleu-fonce);
   font-size: 13px;
   font-weight: 600;
@@ -931,7 +870,6 @@
   color: var(--bleu-400);
 }
 
-/* ---------- Cartographie interactive (iframe) ---------- */
 .cs-map-title {
   display: flex;
   align-items: center;
@@ -939,12 +877,10 @@
   gap: 8px 12px;
 }
 
-/* Une carte interactive ne grossit pas au survol : le pointeur y travaille */
 .card.cs-map:hover {
   transform: none;
 }
 
-/* Fond de la cartographie elle-même : aucun flash clair au chargement */
 .cs-map-frame {
   position: relative;
   height: 520px;
@@ -967,7 +903,6 @@
   bottom: auto;
 }
 
-/* ---------- Galerie sur trois colonnes (hauteur fixe) ---------- */
 .cs-grid > .cs-mosaic--three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -987,7 +922,6 @@
   }
 }
 
-/* Mobile : la cartographie reste interactive, sur un cadre plus haut que large */
 @media (max-width: 720px) {
   .cs-map-frame {
     height: 600px;
@@ -1003,7 +937,6 @@
   }
 }
 
-/* ---------- Système visuel : nuanciers et logos ---------- */
 .cs-system {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -1026,7 +959,6 @@
   border: 1px solid var(--card-border);
 }
 
-/* Le filet sous l'aplat garde le blanc visible sur fond blanc */
 .cs-swatch-color {
   height: 120px;
   border-bottom: 1px solid var(--card-border);
@@ -1052,7 +984,6 @@
   gap: 10px;
 }
 
-/* Format exact des fichiers : le logo n'est jamais recadré */
 .cs-logo {
   position: relative;
   align-self: start;
@@ -1078,7 +1009,6 @@
   object-fit: contain;
 }
 
-/* ---------- Galerie affiche + document large ---------- */
 .cs-grid > .cs-mosaic--poster {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -1087,7 +1017,6 @@
   aspect-ratio: auto;
 }
 
-/* Ratio exact de l'affiche : elle donne la hauteur de la rangée */
 .cs-mosaic--poster .card.cs-media--portrait {
   aspect-ratio: 1200 / 1704;
 }
@@ -1096,7 +1025,6 @@
   grid-column: span 2;
 }
 
-/* Visuels sur fond noir : les marges du « contain » se fondent dans l'image */
 .card.cs-media--dark {
   background: var(--encre);
 }
@@ -1117,8 +1045,6 @@
   }
 }
 
-/* Petits téléphones : trois colonnes coupaient les mots ; chaque couleur
-   devient une ligne, aplat à gauche et texte à droite */
 @media (max-width: 480px) {
   .cs-swatches {
     grid-template-columns: 1fr;
@@ -1162,7 +1088,6 @@
   }
 }
 
-/* ---------- Flyer recto / verso (deux faces paysage) ---------- */
 .card.cs-flyer {
   grid-column: 1 / -1;
   display: flex;
@@ -1171,7 +1096,6 @@
   padding: 24px 26px 26px;
 }
 
-/* Une carte qui contient des visuels cliquables ne grossit pas au survol */
 .card.cs-flyer:hover {
   transform: none;
 }
@@ -1189,7 +1113,6 @@
   margin: 0;
 }
 
-/* Ratio exact des fichiers : le flyer n'est jamais recadré */
 .cs-flyer-media {
   position: relative;
   aspect-ratio: 1123 / 794;
@@ -1223,12 +1146,10 @@
   color: var(--text-secondary);
 }
 
-/* Repère de couleur : jaune SOUND par défaut, chaque projet peut le changer */
 .card.cs-flyer {
   --flyer-accent: #FFDE00;
 }
 
-/* Papi : beige naturel de la charte */
 .card.cs-flyer--papi {
   --flyer-accent: #C8B8A8;
 }
@@ -1279,19 +1200,14 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* ---------- Lecteurs vidéo ---------- */
-/* La barre de navigation collante ne masque pas le titre de la section */
 .card.cs-media-section {
   scroll-margin-top: 80px;
 }
 
-/* Une carte qui contient un lecteur ne grossit pas au survol */
 .card.cs-media-section:hover {
   transform: none;
 }
 
-/* Les deux lecteurs ont la même hauteur et remplissent la carte : chaque
-   colonne grandit au prorata de la largeur de son format (16/9 et 9/16) */
 .cs-players {
   display: flex;
   align-items: flex-start;
@@ -1345,7 +1261,6 @@
   background: var(--encre);
 }
 
-/* Toute la miniature lance la lecture ; le rond blanc n'est qu'un repère */
 .cs-play {
   position: absolute;
   inset: 0;
@@ -1398,7 +1313,6 @@
   pointer-events: none;
 }
 
-/* Emplacement en attente de la vidéo */
 .cs-player-frame--empty {
   display: flex;
   align-items: center;
@@ -1432,7 +1346,6 @@
   font-weight: 600;
 }
 
-/* ---------- Liste à icônes ---------- */
 .cs-uses {
   list-style: none;
   display: flex;
@@ -1466,7 +1379,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* ---------- Sélecteur de version dans l'en-tête de la carte ---------- */
 .cs-title-group {
   display: flex;
   align-items: center;
@@ -1480,7 +1392,6 @@
   gap: 4px;
 }
 
-/* Texte seul : la version affichée passe en bleu, soulignée */
 .cs-switch-btn {
   min-height: 44px;
   padding: 0 8px;
@@ -1496,7 +1407,6 @@
   color: var(--text);
 }
 
-/* Bleu foncé en clair (6,9:1 sur blanc), Bleu 400 en sombre */
 .cs-switch-btn[aria-pressed="true"] {
   color: var(--bleu-fonce);
   text-decoration: underline 2px;
@@ -1545,8 +1455,6 @@
   }
 }
 
-/* ---------- Aperçu de page dans un cadre de navigateur ----------
-   Les cadres gardent leurs vraies couleurs dans les deux thèmes. */
 .cs-shots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1602,7 +1510,6 @@
   white-space: nowrap;
 }
 
-/* Tout l'aperçu est un bouton : il ouvre la page entière */
 .cs-peek {
   position: relative;
   display: block;
@@ -1628,7 +1535,6 @@
   filter: saturate(0.7);
 }
 
-/* Fondu vers le blanc sous le bouton */
 .cs-peek::after {
   content: "";
   position: absolute;
@@ -1667,14 +1573,12 @@
   background: var(--encre);
 }
 
-/* Bleu sur l'image : visible sur le blanc du fondu comme sur la capture */
 .cs-peek:focus-visible {
   outline: 3px solid var(--fiche-accent);
   outline-offset: -3px;
   border-radius: 0;
 }
 
-/* Emplacement en attente de la capture : non cliquable */
 .cs-peek.cs-peek--empty {
   display: flex;
   flex-direction: column;
@@ -1700,7 +1604,6 @@
   height: 26px;
 }
 
-/* ---------- Carte document : titre, texte puis visuel ---------- */
 .card.cs-doc {
   display: flex;
   flex-direction: column;
@@ -1743,7 +1646,6 @@
   background: #FFF8EC;
 }
 
-/* Le wireframe remplit la hauteur laissée par l'arborescence voisine */
 .cs-doc--narrow .cs-browser {
   flex: 1;
   margin-top: 4px;
@@ -1755,7 +1657,6 @@
   min-height: 380px;
 }
 
-/* ---------- Identité visuelle : texte (1/3) et charte (2/3) ---------- */
 .card.cs-identity {
   grid-column: 1 / -1;
   display: grid;
@@ -1785,7 +1686,6 @@
   border-radius: 8px;
 }
 
-/* La craie est presque blanche : un filet la détache du fond clair */
 .cs-dot--outline {
   box-shadow: inset 0 0 0 1px rgba(11, 13, 18, 0.18);
 }
@@ -1794,9 +1694,6 @@
   margin-top: 0;
 }
 
-/* ---------- Agrandissement en mode « page entière » ----------
-   Image à sa largeur naturelle (1000 px au plus), la modale défile
-   et s'ouvre en haut ; titre et croix restent visibles au-dessus. */
 .lightbox-head {
   display: contents;
 }
@@ -1886,9 +1783,6 @@
   }
 }
 
-/* =========================================================
-   GRAND ÉCART : un seul chiffre réel, énorme, puis le reste en texte
-   ========================================================= */
 .cs-big-figure {
   display: flex;
   flex-direction: column;
@@ -1919,7 +1813,6 @@
   color: var(--bleu-200);
 }
 
-/* Les autres chiffres : une liste de texte, sans sous-cartes */
 .cs-more {
   list-style: none;
   display: flex;
@@ -1938,7 +1831,6 @@
   font-weight: 700;
 }
 
-/* Livrables : une ligne de texte, séparée par des virgules */
 .cs-deliverables {
   padding-top: 14px;
   border-top: 1px solid var(--line);
@@ -1957,7 +1849,6 @@
   }
 }
 
-/* Bloc de chiffres en pleine largeur : le chiffre à gauche, le reste à droite */
 @media (min-width: 721px) {
   .card.cs-results {
     display: grid;
@@ -1982,7 +1873,6 @@
     grid-column: 2;
   }
 
-  /* Sans grand chiffre (livrables) : le texte à gauche, la liste à droite */
   .cs-results:not(:has(.cs-big-figure)) > .cs-body {
     grid-column: 1;
   }
@@ -1995,7 +1885,6 @@
   }
 }
 
-/* Mobile : les deux boutons posés sur le visuel s'empilent sans se chevaucher */
 @media (max-width: 720px) {
   .cs-visual > .cs-actions {
     left: 16px;
@@ -2012,7 +1901,6 @@
     min-width: 0;
   }
 
-  /* Le ratio imposerait une largeur plus grande que l'écran : hauteur fixe à la place */
   .card.cs-visual:has(> .cs-actions) {
     aspect-ratio: auto;
     height: 240px;
@@ -2020,12 +1908,6 @@
   }
 }
 
-/* =========================================================
-   DÉFI, RÉPONSE, RÉSULTAT : 3 tuiles de même largeur et de même
-   hauteur sur une ligne, empilées sous 900 px.
-   Police système partout (pas de Mona Sans) : titres 700 / 23 px,
-   texte 17 px, chiffre principal 800 / 40 px en bleu.
-   ========================================================= */
 .cs-grid > .card.cs-step--trio {
   grid-column: span 4;
   align-self: stretch;
@@ -2062,7 +1944,6 @@
   color: var(--bleu-400);
 }
 
-/* Les autres chiffres et les livrables : une simple liste sous un filet */
 .cs-grid > .cs-step--trio > :is(.cs-more, .cs-deliverables) {
   margin: 0;
   padding-top: 14px;
@@ -2075,17 +1956,10 @@
   }
 }
 
-/* =========================================================
-   BLOC D'INFORMATIONS : une seule ligne, le commanditaire
-   ========================================================= */
 .cs-facts--1 {
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* =========================================================
-   LIENS DU PROJET (voir le site, les supports, le livrable...) :
-   liens texte dans la tuile de présentation, sans flèche
-   ========================================================= */
 .cs-links {
   display: flex;
   flex-wrap: wrap;
@@ -2113,17 +1987,6 @@
   color: var(--bleu-400);
 }
 
-/* =========================================================
-   TUILE RÉSULTAT « GRAND CHIFFRE » (classe commune .cs-result)
-   De haut en bas : note « au final : », titre, texte, puis en bas la
-   liste à gauche (45 %) et le grand chiffre à droite.
-   Le chiffre et sa légende sont en position absolue : ils ne réservent
-   aucune place, la hauteur de la tuile vient uniquement du texte.
-   Ils se calent en bas de la tuile ; si la place manque, ils restent
-   juste sous le paragraphe et le chiffre est davantage coupé par le bas.
-   Taille : suit la largeur de la tuile (cqi) et le nombre de caractères
-   (data-chars), avec un plafond en pixels.
-   ========================================================= */
 .cs-grid > .card.cs-result {
   position: relative;
   overflow: hidden;
@@ -2152,7 +2015,6 @@
   color: var(--bleu-400);
 }
 
-/* Papi : la phrase d'origine reste sous « ma réponse : » */
 .cs-reponse-lead {
   font-size: 17px;
   font-weight: 700;
@@ -2175,8 +2037,6 @@
   color: var(--text-secondary);
 }
 
-/* Bas de tuile : s'étend du paragraphe jusqu'au bas de la tuile.
-   Sa hauteur minimale est celle de la liste ; le chiffre n'y prend aucune place. */
 .cs-result-bottom {
   position: relative;
   flex: 1 1 auto;
@@ -2207,10 +2067,6 @@
   font-weight: 700;
 }
 
-/* Colonne du chiffre : de 49 % au bord droit, du haut de la zone jusqu'au-delà
-   du bas de la tuile (la tuile coupe ce qui dépasse). Le contenu est poussé en
-   bas par une marge automatique : s'il ne tient pas, il part du haut de la zone
-   (sous le paragraphe) et déborde par le bas, jamais vers le texte. */
 .cs-result-figure {
   position: absolute;
   z-index: 0;
@@ -2224,7 +2080,6 @@
   text-align: right;
 }
 
-/* Marge haute automatique : légende et chiffre se calent en bas de la colonne */
 .cs-result-legend {
   flex: none;
   margin: auto 0 6px;
@@ -2237,7 +2092,6 @@
   transform-origin: right center;
 }
 
-/* Le chiffre dépasse par le bas : la tuile (overflow: hidden) le coupe */
 .cs-result-number {
   --chiffre: min(44cqi, 220px);
   flex: none;
@@ -2251,8 +2105,6 @@
   color: var(--bleu);
 }
 
-/* data-chars : nombre de caractères affichés, espaces compris.
-   Tailles calculées pour que le chiffre tienne dans sa colonne (51 % de la tuile). */
 .cs-result-number[data-chars="2"] { --chiffre: min(32cqi, 170px); }
 .cs-result-number[data-chars="3"] { --chiffre: min(24cqi, 125px); }
 .cs-result-number[data-chars="4"] { --chiffre: min(18cqi, 95px); }
