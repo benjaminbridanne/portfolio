@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Thème : clair par défaut, sombre seulement si le visiteur l'a choisi. Appliqué avant l'affichage. -->
   <script>
     try {
       if (localStorage.getItem('bb-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch { /* Stockage indisponible : thème clair par défaut. */ }
+    } catch {  }
   </script>
   <title>Contact | Benjamin Bridanne, communication freelance</title>
   <meta name="description"
@@ -29,9 +28,6 @@
   <link rel="preload" href="fonts/mona-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/marque.css" />
   <style>
-    /* =========================================================
-       TOKENS (identiques à l'accueil)
-       ========================================================= */
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --radius: 22px;
@@ -41,7 +37,6 @@
       --transition-fast: 250ms var(--ease);
       --transition-med: 400ms var(--ease);
 
-      /* Bouton d'action : Bleu 600, texte blanc 6,2:1 en clair comme en sombre */
       --cta-bg: var(--aplat-bleu);
       --cta-bg-hover: var(--aplat-bleu-survol);
     }
@@ -62,7 +57,6 @@
 
       --text: var(--encre);
       --text-secondary: var(--encre-douce);
-      /* Texte gris des cartes : même valeur que les prestations de Services (5,71:1 sur blanc) */
       --text-soft: var(--encre-douce);
       --line: var(--contour);
 
@@ -113,9 +107,6 @@
       --success-ink: var(--papier);
     }
 
-    /* =========================================================
-       BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -135,7 +126,6 @@
       overflow-x: hidden;
     }
 
-    /* Halos de fond discrets */
     body::before {
       content: "";
       position: fixed;
@@ -175,7 +165,6 @@
       flex-shrink: 0;
     }
 
-    /* Utilitaire pour libellés accessibles cachés visuellement */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -196,9 +185,6 @@
       color: var(--text);
     }
 
-    /* =========================================================
-       GRILLE BENTO - colonne large à gauche, colonne étroite à droite
-       ========================================================= */
     .contact-layout {
       flex: 1;
       width: 100%;
@@ -219,9 +205,6 @@
       gap: var(--gap);
     }
 
-    /* =========================================================
-       CARTE - base (bordure lumineuse, reflet)
-       ========================================================= */
     .card {
       position: relative;
       border-radius: var(--radius);
@@ -257,9 +240,6 @@
       pointer-events: none;
     }
 
-    /* =========================================================
-       A. PRÉSENTATION (fond Papier : la note Caveat bleue s'y lit)
-       ========================================================= */
     .card--hero {
       display: flex;
       flex-direction: column;
@@ -304,14 +284,10 @@
       height: 17px;
     }
 
-    /* =========================================================
-       B. E-MAIL ET LIENS RAPIDES
-       ========================================================= */
     .card--email {
       flex: 1;
     }
 
-    /* Zone cliquable de 44 px de haut, sans changer l'espacement visible */
     .email-address {
       display: inline-block;
       max-width: 100%;
@@ -409,9 +385,6 @@
       font-weight: 400;
     }
 
-    /* =========================================================
-       C. FORMULAIRE
-       ========================================================= */
     .card--form {
       padding: 40px 44px;
     }
@@ -450,15 +423,12 @@
       font-weight: 400;
     }
 
-    /* Besoins : boutons à bascule (aria-pressed), plusieurs choix possibles */
     .need-options {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    /* Capsule compacte (32 px visibles) ; la zone cliquable est agrandie à 40 px
-       par un pseudo-élément de 4 px au-dessus et au-dessous (l'écart de 8 px reste libre) */
     .need-btn {
       position: relative;
       display: inline-flex;
@@ -480,7 +450,6 @@
       inset: -5px -1px;
     }
 
-    /* Mode sombre : le contour clair resterait trop vif, on garde celui des champs */
     [data-theme="dark"] .need-btn {
       border-color: var(--field-border);
     }
@@ -502,7 +471,6 @@
       font-weight: 600;
     }
 
-    /* Bleu 900 serait identique au fond de la carte : Bleu 800, texte blanc lisible */
     [data-theme="dark"] .need-btn[aria-pressed="true"] {
       background: var(--bleu-800);
       border-color: var(--bleu-400);
@@ -566,7 +534,6 @@
       display: none;
     }
 
-    /* Champ piège anti-spam de Web3Forms : invisible pour les visiteurs */
     .botcheck {
       display: none;
     }
@@ -605,7 +572,6 @@
       transition: background-color var(--transition-fast), transform var(--transition-med);
     }
 
-    /* Vous préférez en parler ? : bouton Calendly */
     .card--call {
       display: flex;
       flex-direction: column;
@@ -672,7 +638,6 @@
       white-space: nowrap;
     }
 
-    /* Écran de confirmation après un envoi réussi */
     .form-success {
       padding: 12px 0 4px;
     }
@@ -723,9 +688,6 @@
       font-weight: 600;
     }
 
-    /* =========================================================
-       D. ET ENSUITE ?
-       ========================================================= */
     .card--steps {
       align-self: start;
     }
@@ -772,10 +734,6 @@
       line-height: 1.5;
     }
 
-    /* =========================================================
-       RESPONSIVE
-       ========================================================= */
-    /* Tablette : une seule colonne, l'e-mail et les liens rapides côte à côte */
     @media (max-width: 960px) {
       .contact-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -792,7 +750,6 @@
       }
     }
 
-    /* Mobile : tout s'empile */
     @media (max-width: 720px) {
       .contact-layout {
         --gap: 16px;
@@ -877,7 +834,6 @@
 
   <main class="contact-layout">
 
-    <!-- ============ A. PRÉSENTATION ============ -->
     <section class="card card--hero" aria-labelledby="contact-title">
       <p class="note-main">je réponds sous 48&nbsp;h&nbsp;:</p>
       <h1 class="hero-title" id="contact-title">Parlons de<br /> votre projet.</h1>
@@ -902,7 +858,6 @@
       </ul>
     </section>
 
-    <!-- ============ B. E-MAIL, LINKEDIN, LOCALISATION ============ -->
     <div class="contact-side">
       <section class="card card--email" aria-labelledby="email-title">
         <h2 class="card-heading" id="email-title">Ou écrivez-moi directement</h2>
@@ -952,12 +907,10 @@
       </div>
     </div>
 
-    <!-- ============ C. DEMANDE DE DEVIS ============ -->
     <section class="card card--form" aria-labelledby="form-title">
       <div id="form-view">
         <h2 class="form-title" id="form-title">Votre projet en 2&nbsp;minutes</h2>
 
-        <!-- Envoi par Web3Forms (fetch, sans quitter la page) -->
         <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST"
           novalidate>
           <input type="hidden" name="access_key" value="8b7045da-d2c3-4956-9e94-9d940b3df5cd" />
@@ -1058,7 +1011,6 @@
       </div>
     </section>
 
-    <!-- ============ D. EN PARLER, PUIS ET ENSUITE ? ============ -->
     <div class="contact-side">
     <section class="card card--call" aria-labelledby="call-title">
       <h2 class="card-heading" id="call-title">Vous préférez en parler&nbsp;?</h2>
@@ -1108,9 +1060,6 @@
   </footer>
 
   <script>
-    /* =========================================================
-       FORMULAIRE - envoi par Web3Forms, sans quitter la page
-       ========================================================= */
     (function () {
       const EMAIL = 'benjaminbridanne@gmail.com';
       const form = document.getElementById('contact-form');
@@ -1124,7 +1073,6 @@
       const needButtons = [...form.querySelectorAll('.need-btn')];
       let sending = false;
 
-      // Besoins : chaque bouton bascule, la liste part dans le champ « besoins »
       needButtons.forEach(button => {
         button.addEventListener('click', () => {
           button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
@@ -1135,7 +1083,6 @@
         .filter(button => button.getAttribute('aria-pressed') === 'true')
         .map(button => button.textContent.trim());
 
-      // Validation des champs obligatoires
       const fields = {
         name: document.getElementById('contact-name'),
         email: document.getElementById('contact-email'),
@@ -1161,7 +1108,6 @@
         return !message;
       }
 
-      // Une fois signalée, l'erreur disparaît dès que le champ est corrigé
       Object.keys(fields).forEach(key => {
         fields[key].addEventListener('input', () => {
           if (fields[key].getAttribute('aria-invalid') === 'true') showError(key);
@@ -1197,7 +1143,6 @@
         data.email = data.email.trim();
         data.structure = data.structure.trim();
         data.message = data.message.trim();
-        // Répondre depuis la messagerie écrit directement au prospect
         data.replyto = data.email;
 
         setSending(true);
@@ -1210,7 +1155,6 @@
           const result = await response.json().catch(() => ({}));
 
           if (response.ok && result.success) {
-            // Mesure d'audience : compté seulement après un envoi réussi (Umami peut être bloqué)
             if (window.umami) window.umami.track('envoi-devis');
             formView.hidden = true;
             success.hidden = false;
@@ -1225,7 +1169,6 @@
         }
       });
 
-      // Nouvelle demande : formulaire vide, besoins désélectionnés
       document.getElementById('new-request').addEventListener('click', () => {
         form.reset();
         needButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
@@ -1238,9 +1181,6 @@
       });
     })();
 
-    /* =========================================================
-       COPIER L'E-MAIL
-       ========================================================= */
     (function () {
       const button = document.getElementById('copy-email');
       const label = document.getElementById('copy-email-label');

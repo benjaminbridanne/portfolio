@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Thème : clair par défaut, sombre seulement si le visiteur l'a choisi. Appliqué avant l'affichage. -->
   <script>
     try {
       if (localStorage.getItem('bb-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch { /* Stockage indisponible : thème clair par défaut. */ }
+    } catch {  }
   </script>
   <title>Papi Restaurant | Projet de Benjamin Bridanne</title>
   <meta name="description"
@@ -29,9 +28,6 @@
   <link rel="preload" href="fonts/mona-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/marque.css" />
   <style>
-    /* =========================================================
-       TOKENS (identiques à l'accueil : cohérence stricte)
-       ========================================================= */
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --radius: 22px;
@@ -47,7 +43,6 @@
       --sun-moon: var(--bleu-200);
     }
 
-    /* -------- Light mode -------- */
     [data-theme="light"] {
       --bg: var(--papier);
       --bg-halo-1: transparent;
@@ -82,7 +77,6 @@
       --pill-border: var(--bleu-200);
     }
 
-    /* -------- Dark mode -------- */
     [data-theme="dark"] {
       --bg: var(--encre);
       --bg-halo-1: transparent;
@@ -117,9 +111,6 @@
       --pill-border: var(--bleu-800);
     }
 
-    /* =========================================================
-       BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -189,9 +180,6 @@
       border: 0;
     }
 
-    /* =========================================================
-       CARD BASE (identique à l'accueil)
-       ========================================================= */
     .card {
       position: relative;
       border-radius: var(--radius);
@@ -254,9 +242,6 @@
       background: var(--card-bg-soft);
     }
 
-    /* =========================================================
-       CONTENEUR (la grille de l'étude de cas est dans css/fiche-projet.css)
-       ========================================================= */
     .project-main {
       max-width: var(--max-width);
       margin: 0 auto;
@@ -265,7 +250,6 @@
       z-index: 1;
     }
 
-    /* Étiquettes : une ligne de texte, 13 px */
     .hero-tags {
       font-size: 13px;
       line-height: 1.5;
@@ -276,8 +260,6 @@
       color: var(--bleu-200);
     }
 
-
-    /* Bouton pose sur le visuel : lisible dans les deux themes */
     .hero-action {
       position: absolute;
       bottom: 16px;
@@ -314,9 +296,6 @@
       outline-offset: 3px;
     }
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       ========================================================= */
     .zoom-btn {
       position: absolute;
       inset: 0;
@@ -397,16 +376,10 @@
       outline-offset: 3px;
     }
 
-    /* Le fond de page ne defile plus quand la modale est ouverte */
     body.is-locked {
       overflow: hidden;
     }
 
-    /* =========================================================
-       RESPONSIVE
-       ========================================================= */
-
-    /* Écrans très larges / 4K : même traitement que l'accueil */
     @media (min-width: 1800px) {
       :root {
         --gap: 20px;
@@ -422,7 +395,6 @@
       }
     }
 
-    /* Mobile */
     @media (max-width: 720px) {
 
       .project-main {
@@ -430,9 +402,6 @@
       }
     }
 
-    /* =========================================================
-       REDUCED MOTION
-       ========================================================= */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -452,9 +421,6 @@
       }
     }
 
-    /* =========================================================
-   NAVIGATION ENTRE PROJETS (pager en bas de page)
-   ========================================================= */
     .project-pager {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -509,18 +475,12 @@
       color: var(--text);
     }
 
-    /* Responsive : sur mobile, on empile */
     @media (max-width: 720px) {
       .project-pager {
         grid-template-columns: 1fr;
       }
     }
 
-    /* =========================================================
-       IDENTITÉ VISUELLE ET MAQUETTES
-       ========================================================= */
-    /* Bandeau pleine largeur (texte à gauche, couleurs et typos à droite),
-       puis logotype et couleurs côte à côte, puis les applications en grand */
     .cs-grid > .cs-da-intro {
       grid-column: 1 / -1;
     }
@@ -539,8 +499,6 @@
       gap: 14px;
     }
 
-    /* Mosaïque : logotype et couleurs empilés à gauche, applications en grand
-       à droite. Mêmes formats 16/10 : les deux colonnes ont la même hauteur */
     .cs-grid > .cs-da-boards {
       grid-column: 1 / -1;
       display: grid;
@@ -548,7 +506,6 @@
       gap: var(--gap);
     }
 
-    /* Format exact des planches (2400 × 1500) : rien n'est recadré */
     .card.cs-da-visual {
       aspect-ratio: 16 / 10;
     }
@@ -605,11 +562,6 @@
       color: var(--text);
     }
 
-    /* =========================================================
-       LES MAQUETTES : desktop dans un cadre de navigateur (.cs-browser,
-       partagé avec ÉcoHabitat), mobile dans un cadre de téléphone.
-       Hauteur fixe et défilement interne : les pages ne sont jamais écrasées.
-       ========================================================= */
     .card.cs-mockups {
       grid-column: 1 / -1;
       display: flex;
@@ -618,7 +570,6 @@
       padding: 24px 26px 28px;
     }
 
-    /* Une carte qui contient des zones défilantes ne grossit pas au survol */
     .card.cs-mockups:hover {
       transform: none;
     }
@@ -645,7 +596,6 @@
       min-width: 0;
     }
 
-    /* Le cadre remplit la hauteur de la rangée : téléphone et navigateur alignés */
     .cs-mockup-frame {
       position: relative;
       flex: 1;
@@ -677,7 +627,6 @@
       border-radius: 0;
     }
 
-    /* Le bouton reprend la pastille « Voir la page entière » d'ÉcoHabitat */
     .cs-mockup-open {
       z-index: 2;
       font-family: inherit;
@@ -694,7 +643,6 @@
       border-radius: 999px;
     }
 
-    /* Cadre de téléphone : bord encre, filet de carte pour le mode sombre */
     .cs-phone {
       display: flex;
       flex-direction: column;
@@ -705,8 +653,6 @@
       box-shadow: 0 0 0 1px var(--card-border);
     }
 
-    /* À côté du navigateur, le téléphone prend la hauteur de la rangée
-       (height: 0 + flex : l'image très haute n'agrandit pas la rangée) */
     .cs-mockup-item--mobile > .cs-phone {
       height: 0;
       flex: 1 1 auto;
@@ -750,7 +696,6 @@
       }
     }
 
-    /* Mobile : desktop puis téléphone, empilés */
     @media (max-width: 720px) {
       .card.cs-mockups {
         padding: 22px 20px 24px;
@@ -786,7 +731,6 @@
         grid-template-columns: 1fr;
       }
 
-      /* Tablette : les deux planches côte à côte, les applications dessous */
       .cs-grid > .cs-da-boards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -818,9 +762,6 @@
 
 <body>
 
-  <!-- =============================================================
-       BARRE DE NAV STICKY : retour vers Réalisations, fil d’ariane, theme
-       ============================================================= -->
   <header class="site-header">
     <a class="brand" href="/" aria-label="Accueil, Brief &amp; Bold">
       <span class="brand-brief" aria-hidden="true">brief&amp;</span><span class="brand-bold" aria-hidden="true">BOLD</span>
@@ -852,7 +793,6 @@
   <main class="project-main" id="top">
     <div class="cs-grid">
 
-      <!-- ========== RANGÉE 1 · PRÉSENTATION ========== -->
       <article class="card cs-intro" aria-labelledby="hero-title">
         <p class="note-main">Papi Restaurant :</p>
         <h1 class="cs-title" id="hero-title">
@@ -878,7 +818,6 @@
         </dl>
       </article>
 
-      <!-- ========== RANGÉE 1 · VISUEL PRINCIPAL ET LIVRABLE ========== -->
       <div class="card cs-visual">
         <img class="cs-img" src="Images/site-papi-restaurant.webp"
           alt="Maquette de la future page d’accueil du site de Papi Restaurant" width="1600" height="900"
@@ -887,7 +826,6 @@
           aria-label="Agrandir l’image : maquette de la future page d’accueil du site de Papi Restaurant"></button>
       </div>
 
-      <!-- ========== RANGÉE 2 · LE DÉFI ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="defi-title">
         <h2 class="cs-lead" id="defi-title">Cuisine maison, produits locaux, vins nature&nbsp;: un lieu à forte identité, presque invisible sur Google.</h2>
         <p class="cs-body">
@@ -896,7 +834,6 @@
         </p>
       </article>
 
-      <!-- ========== RANGÉE 2 · MON RÔLE DE CHEF DE PROJET ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="role-title">
         <h2 class="cs-reponse-title" id="role-title">ma réponse&nbsp;:</h2>
         <p class="cs-reponse-lead">Interlocuteur unique des gérants, du premier rendez-vous à la remise du livrable.</p>
@@ -908,7 +845,6 @@
         </ul>
       </article>
 
-      <!-- ========== RANGÉE 2 · LE LIVRABLE ========== -->
       <article class="card cs-step cs-step--trio cs-result" aria-labelledby="livrable-title">
         <p class="cs-result-note">au final&nbsp;:</p>
         <h2 class="cs-result-title" id="livrable-title">Prêt à être confié à un développeur.</h2>
@@ -928,10 +864,6 @@
         <p class="sr-only">4 livrables</p>
       </article>
 
-      <!-- ========== RANGÉE 3 · LES MAQUETTES ==========
-           Chaque page en desktop (cadre de navigateur) et en mobile (cadre de téléphone).
-           Les cadres ont une hauteur fixe et défilent à l'intérieur ; le bouton (ou un clic
-           sur l'image) ouvre la page entière dans la modale (data-zoom-mode="page"). -->
       <section class="card cs-mockups" aria-labelledby="maquettes-title">
         <div class="cs-method-head">
           <h2 class="cs-label" id="maquettes-title">Les maquettes</h2>
@@ -1021,7 +953,6 @@
         </div>
       </section>
 
-      <!-- ========== RANGÉE 3 · LA MÉTHODE ========== -->
       <section class="card cs-method" aria-labelledby="methode-title">
         <div class="cs-method-head">
           <h2 class="cs-label" id="methode-title">La méthode</h2>
@@ -1061,7 +992,6 @@
         </ol>
       </section>
 
-      <!-- ========== RANGÉE 4 · IDENTITÉ VISUELLE ========== -->
       <article class="card cs-step cs-da-intro" aria-labelledby="identite-title">
         <div class="cs-da-text">
           <h2 class="cs-label" id="identite-title">L'identité visuelle</h2>
@@ -1122,8 +1052,6 @@
       </div>
       </div>
 
-      <!-- ========== EN BONUS · LE FLYER RECTO / VERSO (en bas de page) ==========
-           Format paysage exact des fichiers (1123 × 794) : rien n'est recadré. -->
       <section class="card cs-flyer cs-flyer--papi" aria-labelledby="flyer-title">
         <div class="cs-method-head">
           <h2 class="cs-label" id="flyer-title">En bonus&nbsp;: les flyers</h2>
@@ -1161,7 +1089,6 @@
         </div>
       </section>
 
-      <!-- ========== RANGÉE 7 · APPEL À L'ACTION ========== -->
       <aside class="card cs-cta" aria-label="Me contacter">
         <div class="cs-cta-text">
           <p class="cs-cta-title">Votre établissement est introuvable en ligne&nbsp;?</p>
@@ -1172,7 +1099,6 @@
         </a>
       </aside>
 
-      <!-- ========== RANGÉE 7 · NAVIGATION ENTRE PROJETS ========== -->
       <nav class="project-pager" aria-label="Navigation entre les projets">
         <a href="/realisations" class="pager-link pager-prev">
           <span class="pager-text">
@@ -1192,9 +1118,6 @@
     </div>
   </main>
 
-  <!-- =============================================================
-       MODALE D’AGRANDISSEMENT
-       ============================================================= -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-head">
       <p class="sr-only lightbox-title" id="lightbox-title">Image agrandie</p>
@@ -1209,9 +1132,6 @@
     <img class="lightbox-img" id="lightbox-img" src="" alt="" />
   </div>
 
-  <!-- =============================================================
-       FOOTER MINIMAL
-       ============================================================= -->
   <footer class="site-footer">
     <p class="footer-identity">Benjamin Bridanne, chargé de communication digitale</p>
     <div class="footer-links">
@@ -1225,11 +1145,6 @@
 
   <script>
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       Modale accessible : Echap, clic sur le fond, croix.
-       Le focus entre dans la modale puis revient au declencheur.
-       ========================================================= */
     (function () {
       const lightbox = document.getElementById('lightbox');
       const image = document.getElementById('lightbox-img');
@@ -1250,7 +1165,6 @@
         image.setAttribute('alt', description);
         title.textContent = description || 'Image agrandie';
 
-        /* Maquettes très hautes : la modale défile et montre la page entière */
         lightbox.classList.toggle('lightbox--page', trigger.dataset.zoomMode === 'page');
         lightbox.hidden = false;
         lightbox.scrollTop = 0;
@@ -1274,8 +1188,6 @@
         trigger.addEventListener('click', () => open(trigger));
       });
 
-      /* Maquettes : un clic sur l'image défilante ouvre aussi la page entière
-         (au clavier, c'est le bouton « Voir la page entière » qui le fait) */
       document.querySelectorAll('.cs-mockup-scroll').forEach(area => {
         const opener = area.parentElement.querySelector('.cs-mockup-open');
         if (opener) area.addEventListener('click', () => open(opener));
@@ -1283,7 +1195,6 @@
 
       closeBtn.addEventListener('click', close);
 
-      /* Clic sur le fond assombri (ou le bandeau du titre), jamais sur l’image elle-meme */
       lightbox.addEventListener('click', event => {
         if (event.target === lightbox || event.target.classList.contains('lightbox-head')) close();
       });
@@ -1295,7 +1206,6 @@
           close();
           return;
         }
-        /* La croix est le seul element focusable : le focus y reste */
         if (event.key === 'Tab') {
           event.preventDefault();
           closeBtn.focus();

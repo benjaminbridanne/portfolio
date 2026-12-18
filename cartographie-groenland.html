@@ -39,7 +39,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; overflow-x: hidden; }
 
-  /* ── FILTERS ── */
   #filters {
     display: flex; flex-wrap: wrap; gap: 8px;
     justify-content: center; padding: 12px 20px;
@@ -57,7 +56,6 @@
   .filter-btn:hover { background: rgba(255,255,255,0.09); color: var(--text); }
   .filter-btn[data-cat="all"].active { border-color: var(--accent); color: var(--accent); }
 
-  /* ── LEGEND ── */
   #legend-relations {
     display: flex; flex-wrap: wrap; gap: 10px 22px;
     justify-content: center; padding: 10px 20px;
@@ -72,13 +70,11 @@
   .legend-line { width: 28px; height: 2px; border-radius: 2px; flex-shrink: 0; }
   .legend-dashed { width: 28px; height: 0; border-top: 2px dashed; flex-shrink: 0; }
 
-  /* ── MAP WRAPPER ── */
   #map-wrapper {
     position: relative;
     width: 100%;
     max-width: 1820px;
     margin: 0 auto;
-    /* height set by JS to match SVG rendered height */
   }
 
   #map-container {
@@ -92,11 +88,9 @@
     display: block;
   }
 
-  /* ── DETAIL PANEL (overlay, anchored to map-wrapper) ── */
   #detail-panel {
     position: absolute;
     top: 0; right: 0;
-    /* height set by JS */
     width: calc(var(--panel-w) + var(--collapse-w));
     display: flex;
     flex-direction: row;
@@ -110,7 +104,6 @@
     pointer-events: all;
   }
 
-  /* The collapse tab — full height, always visible when panel is open, clickable */
   #collapse-tab {
     width: var(--collapse-w);
     flex-shrink: 0;
@@ -132,7 +125,6 @@
     background: linear-gradient(180deg, rgba(100,181,246,0.28) 0%, rgba(100,181,246,0.14) 100%);
     border-color: rgba(100,181,246,0.65);
   }
-  /* Single clean chevron icon */
   #collapse-tab svg.tab-icon {
     width: 12px;
     height: 22px;
@@ -141,18 +133,15 @@
     flex-shrink: 0;
   }
   #collapse-tab:hover svg.tab-icon { opacity: 1; }
-  /* Flip to > when open */
   #detail-panel.open #collapse-tab svg.tab-icon {
     transform: scaleX(-1);
   }
-  /* When panel is closed, only the tab is clickable */
   #detail-panel:not(.open) { pointer-events: none; }
   #detail-panel:not(.open) #collapse-tab {
     pointer-events: all;
     background: linear-gradient(180deg, rgba(100,181,246,0.22) 0%, rgba(100,181,246,0.1) 100%);
   }
 
-  /* Panel body */
   #panel-body {
     width: var(--panel-w);
     background: rgba(10,15,32,0.97);
@@ -218,7 +207,6 @@
     color: var(--text-dim); font-family: 'IBM Plex Mono', monospace;
   }
 
-  /* ── TOOLTIP ── */
   #tooltip {
     position: fixed; pointer-events: none;
     background: rgba(8,12,24,0.97); border: 1px solid rgba(100,181,246,0.4);
@@ -233,7 +221,6 @@
   #tooltip .tt-desc { font-size: 12.5px; line-height: 1.55; color: var(--text); }
   #tooltip .tt-hint { font-size: 11px; color: var(--text-dim); margin-top: 9px; font-style: italic; }
 
-  /* ── SVG STYLES ── */
   .node-group { cursor: pointer; }
   .node-group circle, .node-group rect { transition: filter 0.2s, opacity 0.3s; }
   .node-group:hover circle, .node-group:hover rect {
@@ -284,87 +271,49 @@
         </radialGradient>
       </defs>
 
-      <!-- Background glow -->
       <ellipse cx="910" cy="500" rx="700" ry="440" fill="url(#gl-center)"/>
 
-      <!-- Zone backgrounds -->
-      <!-- Acteurs Globaux -->
       <rect x="20" y="20" width="880" height="290" rx="14" fill="rgba(121,134,255,0.04)" stroke="rgba(121,134,255,0.15)" stroke-width="1.2"/>
       <text x="40" y="50" class="section-label" fill="rgba(121,134,255,0.55)">▸ Acteurs Globaux</text>
 
-      <!-- Enjeux Transversaux -->
       <rect x="1220" y="20" width="580" height="290" rx="14" fill="rgba(100,181,246,0.04)" stroke="rgba(100,181,246,0.15)" stroke-width="1.2"/>
       <text x="1240" y="50" class="section-label" fill="rgba(100,181,246,0.55)">▸ Enjeux Transversaux</text>
 
-      <!-- Industrie -->
       <rect x="20" y="300" width="570" height="420" rx="14" fill="rgba(255,107,107,0.04)" stroke="rgba(255,107,107,0.15)" stroke-width="1.2"/>
       <text x="40" y="330" class="section-label" fill="rgba(255,107,107,0.55)">▸ Industrie, Ressources & Impacts</text>
 
-      <!-- Infrastructure & Numérique -->
       <rect x="1220" y="300" width="580" height="310" rx="14" fill="rgba(100,181,246,0.04)" stroke="rgba(100,181,246,0.15)" stroke-width="1.2"/>
       <text x="1240" y="330" class="section-label" fill="rgba(100,181,246,0.55)">▸ Infrastructure & Numérique</text>
 
-      <!-- Territoire & Société -->
       <rect x="20" y="706" width="1778" height="276" rx="14" fill="rgba(105,219,124,0.04)" stroke="rgba(105,219,124,0.15)" stroke-width="1.2"/>
       <text x="40" y="736" class="section-label" fill="rgba(105,219,124,0.55)">▸ Territoire, Société & Savoirs</text>
 
-      <!-- ===== LINKS ===== -->
-      <!-- Danemark → Groenland (regulation) -->
       <path class="link link-animated" data-rel="regulation" d="M200,168 Q530,270 860,500" stroke="#7986ff" stroke-width="1.8" fill="none" opacity="0.55" marker-end="url(#arr-regulation)"/>
-      <!-- EU → Groenland (support) -->
       <path class="link" data-rel="support" d="M450,168 Q640,290 860,510" stroke="#cc5de8" stroke-width="1.6" fill="none" opacity="0.5" stroke-dasharray="7,5" marker-end="url(#arr-support)"/>
-      <!-- Chine → Industrie Minière (finance) -->
       <path class="link link-animated" data-rel="finance" d="M700,168 Q580,360 430,510" stroke="#69db7c" stroke-width="1.8" fill="none" opacity="0.55" marker-end="url(#arr-finance)"/>
-      <!-- USA → Groenland (influence) -->
       <path class="link link-animated" data-rel="influence" d="M910,165 Q910,330 910,470" stroke="#ff6b6b" stroke-width="2" fill="none" opacity="0.65" marker-end="url(#arr-influence)"/>
-      <!-- Russie → Groenland (influence) -->
       <path class="link link-animated" data-rel="influence" d="M1100,160 Q1010,310 960,480" stroke="#ff6b6b" stroke-width="1.6" fill="none" opacity="0.5" marker-end="url(#arr-influence)"/>
-      <!-- Groenland → Communautés (regulation) -->
       <path class="link" data-rel="regulation" d="M910,570 Q910,640 910,750" stroke="#7986ff" stroke-width="1.6" fill="none" opacity="0.55" marker-end="url(#arr-regulation)"/>
-      <!-- Industrie → Groenland (finance) -->
       <path class="link" data-rel="finance" d="M460,520 Q660,515 840,510" stroke="#69db7c" stroke-width="1.6" fill="none" opacity="0.5" marker-end="url(#arr-finance)"/>
-      <!-- Industrie → Métaux Rares -->
       <path class="link" data-rel="influence" d="M420,505 Q380,430 355,390" stroke="#ff6b6b" stroke-width="1.4" fill="none" opacity="0.45" marker-end="url(#arr-influence)"/>
-      <!-- Industrie → Communautés (tension) -->
       <path class="link" data-rel="tension" d="M450,550 Q650,645 850,760" stroke="#ff9a5c" stroke-width="1.4" fill="none" opacity="0.5" stroke-dasharray="6,5" marker-end="url(#arr-tension)"/>
-      <!-- Groenland → Greenland Connect (support) -->
       <path class="link" data-rel="support" d="M975,500 Q1090,440 1250,400" stroke="#cc5de8" stroke-width="1.4" fill="none" opacity="0.45" stroke-dasharray="6,5" marker-end="url(#arr-support)"/>
-      <!-- Communautés → ONG (support) -->
       <path class="link" data-rel="support" d="M855,775 Q700,808 590,830" stroke="#cc5de8" stroke-width="1.3" fill="none" opacity="0.45" stroke-dasharray="6,5" marker-end="url(#arr-support)"/>
-      <!-- Scientifiques → EIA (expertise) -->
       <path class="link" data-rel="expertise" d="M1130,862 Q1240,858 1340,862" stroke="#ffe066" stroke-width="1.4" fill="none" opacity="0.5" marker-end="url(#arr-expertise)"/>
-      <!-- Climat → Groenland (expertise) -->
       <path class="link" data-rel="expertise" d="M1320,145 Q1160,270 990,470" stroke="#ffe066" stroke-width="1.4" fill="none" opacity="0.45" marker-end="url(#arr-expertise)"/>
-      <!-- EU → Mines (regulation) -->
       <path class="link" data-rel="regulation" d="M405,205 Q360,370 360,420" stroke="#7986ff" stroke-width="1.3" fill="none" opacity="0.4" marker-end="url(#arr-regulation)"/>
-      <!-- Médias → Communautés (influence) -->
       <path class="link" data-rel="influence" d="M195,858 Q510,808 840,775" stroke="#ff6b6b" stroke-width="1.2" fill="none" opacity="0.35" stroke-dasharray="5,5" marker-end="url(#arr-tension)"/>
-      <!-- Greenland Connect → Tusass -->
       <path class="link" data-rel="support" d="M1415,400 Q1510,400 1580,400" stroke="#cc5de8" stroke-width="1.2" fill="none" opacity="0.4" stroke-dasharray="5,5" marker-end="url(#arr-support)"/>
-      <!-- DataCenters → Cloud -->
       <path class="link" data-rel="support" d="M1415,468 Q1510,488 1528,510" stroke="#cc5de8" stroke-width="1.2" fill="none" opacity="0.4" stroke-dasharray="5,5" marker-end="url(#arr-support)"/>
 
-      <!-- LIENS TERRITOIRE, SOCIÉTÉ & SAVOIRS (basés sur l'image originale) -->
-      <!-- Communautés → Environnement (tension) -->
       <path class="link" data-rel="tension" d="M955,772 Q1020,762 1055,762" stroke="#ff9a5c" stroke-width="1.3" fill="none" opacity="0.45" stroke-dasharray="5,4" marker-end="url(#arr-tension)"/>
-      <!-- Groenland → Environnement (expertise) -->
       <path class="link" data-rel="expertise" d="M940,560 Q1020,640 1075,730" stroke="#ffe066" stroke-width="1.2" fill="none" opacity="0.4" marker-end="url(#arr-expertise)"/>
-      <!-- Environnement → Climatologues (expertise) -->
       <path class="link" data-rel="expertise" d="M1118,770 Q1190,790 1246,808" stroke="#ffe066" stroke-width="1.3" fill="none" opacity="0.5" marker-end="url(#arr-expertise)"/>
-      <!-- Climatologues → Scientifiques (expertise) -->
       <path class="link" data-rel="expertise" d="M1250,840 Q1200,858 1148,862" stroke="#ffe066" stroke-width="1.3" fill="none" opacity="0.5" marker-end="url(#arr-expertise)"/>
-      <!-- Scientifiques → EIA (expertise) — already present, keep -->
-      <!-- ONG → Communautés (support, back-link) -->
-      <!-- Populations → Communautés (support) -->
       <path class="link" data-rel="support" d="M430,782 Q580,778 864,772" stroke="#cc5de8" stroke-width="1.2" fill="none" opacity="0.4" stroke-dasharray="5,4" marker-end="url(#arr-support)"/>
-      <!-- Narsaq → Communautés (support) -->
       <path class="link" data-rel="support" d="M630,840 Q740,820 862,790" stroke="#cc5de8" stroke-width="1.2" fill="none" opacity="0.38" stroke-dasharray="5,4" marker-end="url(#arr-support)"/>
-      <!-- Médias → Populations (influence) -->
       <path class="link" data-rel="influence" d="M222,858 Q300,840 360,800" stroke="#ff6b6b" stroke-width="1.1" fill="none" opacity="0.35" stroke-dasharray="4,4" marker-end="url(#arr-influence)"/>
 
-      <!-- ===== NODES ===== -->
-
-      <!-- CENTRAL: Groenland -->
       <g class="node-group" data-id="groenland" data-cat="territory">
         <circle class="pulse-ring" cx="910" cy="515" r="38"/>
         <circle cx="910" cy="515" r="50" fill="rgba(100,181,246,0.1)" stroke="var(--accent)" stroke-width="2.5"/>
@@ -373,21 +322,18 @@
         <text x="910" y="580" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="13" fill="var(--accent)" letter-spacing="0.1em" font-weight="600">GROENLAND</text>
       </g>
 
-      <!-- Gouvernement -->
       <g class="node-group" data-id="gouvernement" data-cat="state">
         <circle cx="848" cy="490" r="18" fill="rgba(121,134,255,0.15)" stroke="var(--c-state)" stroke-width="1.8"/>
         <text x="848" y="472" text-anchor="middle" font-size="10.5" fill="var(--c-state)" font-weight="500">Gouv.</text>
         <text x="848" y="484" text-anchor="middle" font-size="10" fill="rgba(121,134,255,0.75)">Groenland</text>
       </g>
 
-      <!-- Parlement -->
       <g class="node-group" data-id="inatsisartut" data-cat="state">
         <circle cx="975" cy="478" r="16" fill="rgba(121,134,255,0.1)" stroke="var(--c-state)" stroke-width="1.3" stroke-dasharray="4,3"/>
         <text x="975" y="461" text-anchor="middle" font-size="10" fill="rgba(121,134,255,0.75)">Parlement</text>
         <text x="975" y="473" text-anchor="middle" font-size="9.5" fill="rgba(121,134,255,0.6)">Inatsisartut</text>
       </g>
 
-      <!-- DANEMARK -->
       <g class="node-group" data-id="danemark" data-cat="state">
         <circle cx="200" cy="152" r="62" fill="rgba(232,160,69,0.1)" stroke="var(--c-dk)" stroke-width="2.2"/>
         <text x="200" y="130" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="13" fill="var(--c-dk)" font-weight="600" letter-spacing="0.05em">DANEMARK</text>
@@ -396,7 +342,6 @@
         <text x="200" y="183" text-anchor="middle" font-size="11" fill="rgba(232,160,69,0.6)">↓ Supervise</text>
       </g>
 
-      <!-- UNION EUROPÉENNE -->
       <g class="node-group" data-id="eu" data-cat="state">
         <circle cx="450" cy="152" r="66" fill="rgba(91,155,213,0.1)" stroke="var(--c-eu)" stroke-width="2.2"/>
         <text x="450" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="13" fill="var(--c-eu)" font-weight="600" letter-spacing="0.04em">UNION</text>
@@ -405,7 +350,6 @@
         <text x="450" y="181" text-anchor="middle" font-size="11" fill="rgba(91,155,213,0.55)">Partenariats ↔</text>
       </g>
 
-      <!-- CHINE -->
       <g class="node-group" data-id="chine" data-cat="state">
         <circle cx="700" cy="152" r="66" fill="rgba(224,85,85,0.1)" stroke="var(--c-cn)" stroke-width="2.2"/>
         <text x="700" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="15" fill="var(--c-cn)" font-weight="600" letter-spacing="0.06em">CHINE</text>
@@ -414,7 +358,6 @@
         <text x="700" y="182" text-anchor="middle" font-size="11" fill="rgba(224,85,85,0.58)">$ Investissements</text>
       </g>
 
-      <!-- ÉTATS-UNIS / OTAN -->
       <g class="node-group" data-id="usa" data-cat="state">
         <circle cx="910" cy="152" r="68" fill="rgba(121,134,255,0.1)" stroke="var(--c-us)" stroke-width="2.2"/>
         <text x="910" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="13.5" fill="var(--c-us)" font-weight="600" letter-spacing="0.04em">ÉTATS-UNIS</text>
@@ -423,7 +366,6 @@
         <text x="910" y="182" text-anchor="middle" font-size="11" fill="rgba(121,134,255,0.55)">⚑ Sécurise</text>
       </g>
 
-      <!-- RUSSIE -->
       <g class="node-group" data-id="russie" data-cat="state">
         <circle cx="1100" cy="152" r="62" fill="rgba(224,64,64,0.1)" stroke="var(--c-ru)" stroke-width="2.2"/>
         <text x="1100" y="132" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="15" fill="var(--c-ru)" font-weight="600" letter-spacing="0.06em">RUSSIE</text>
@@ -431,14 +373,12 @@
         <text x="1100" y="171" text-anchor="middle" font-size="11" fill="rgba(224,64,64,0.55)">Militarisation</text>
       </g>
 
-      <!-- Changement Climatique -->
       <g class="node-group" data-id="climat" data-cat="territory">
         <rect x="1235" y="58" width="190" height="58" rx="9" fill="rgba(100,181,246,0.08)" stroke="rgba(100,181,246,0.42)" stroke-width="1.8"/>
         <text x="1330" y="82" text-anchor="middle" font-size="13" fill="var(--accent)" font-weight="600" letter-spacing="0.04em">CHANGEMENT</text>
         <text x="1330" y="100" text-anchor="middle" font-size="13" fill="var(--accent)" font-weight="600" letter-spacing="0.04em">CLIMATIQUE</text>
       </g>
 
-      <!-- Routes Arctiques -->
       <g class="node-group" data-id="routes" data-cat="territory">
         <rect x="1455" y="58" width="178" height="72" rx="9" fill="rgba(100,181,246,0.06)" stroke="rgba(100,181,246,0.3)" stroke-width="1.5"/>
         <text x="1544" y="82" text-anchor="middle" font-size="13" fill="rgba(100,181,246,0.88)" font-weight="600">ROUTES</text>
@@ -446,27 +386,23 @@
         <text x="1544" y="118" text-anchor="middle" font-size="10.5" fill="rgba(100,181,246,0.55)">Nvlles routes maritimes</text>
       </g>
 
-      <!-- ISDS -->
       <g class="node-group" data-id="isds" data-cat="territory">
         <rect x="1235" y="170" width="88" height="52" rx="8" fill="rgba(204,93,232,0.08)" stroke="rgba(204,93,232,0.38)" stroke-width="1.5"/>
         <text x="1279" y="201" text-anchor="middle" font-size="14" fill="rgba(204,93,232,0.92)" font-weight="600">ISDS</text>
       </g>
 
-      <!-- Burford Capital -->
       <g class="node-group" data-id="burford" data-cat="industry">
         <rect x="1348" y="170" width="125" height="52" rx="8" fill="rgba(232,160,69,0.08)" stroke="rgba(232,160,69,0.38)" stroke-width="1.5"/>
         <text x="1410" y="192" text-anchor="middle" font-size="12" fill="rgba(232,160,69,0.88)">Burford</text>
         <text x="1410" y="209" text-anchor="middle" font-size="12" fill="rgba(232,160,69,0.88)">Capital</text>
       </g>
 
-      <!-- Loi Uranium -->
       <g class="node-group" data-id="uranium-loi" data-cat="territory">
         <rect x="1502" y="170" width="160" height="52" rx="8" fill="rgba(255,107,107,0.08)" stroke="rgba(255,107,107,0.38)" stroke-width="1.5"/>
         <text x="1582" y="192" text-anchor="middle" font-size="12" fill="rgba(255,107,107,0.88)">Loi 2021</text>
         <text x="1582" y="209" text-anchor="middle" font-size="12" fill="rgba(255,107,107,0.88)">Interdit Uranium</text>
       </g>
 
-      <!-- INDUSTRIE MINIÈRE -->
       <g class="node-group" data-id="mines" data-cat="industry">
         <circle cx="395" cy="522" r="56" fill="rgba(255,107,107,0.1)" stroke="var(--c-industry)" stroke-width="2.3"/>
         <text x="395" y="506" text-anchor="middle" font-size="13" fill="var(--c-industry)" font-weight="600">INDUSTRIE</text>
@@ -474,70 +410,60 @@
         <text x="395" y="542" text-anchor="middle" font-size="11" fill="rgba(255,107,107,0.6)">Extraction / Export</text>
       </g>
 
-      <!-- Minerais Critiques — moved right to avoid overlap -->
       <g class="node-group" data-id="minerais" data-cat="industry">
         <circle cx="290" cy="620" r="42" fill="rgba(255,107,107,0.08)" stroke="rgba(255,130,100,0.5)" stroke-width="1.8"/>
         <text x="290" y="615" text-anchor="middle" font-size="12.5" fill="rgba(255,150,110,0.92)" font-weight="500">Minerais</text>
         <text x="290" y="633" text-anchor="middle" font-size="12.5" fill="rgba(255,150,110,0.92)" font-weight="500">Critiques</text>
       </g>
 
-      <!-- Métaux Rares -->
       <g class="node-group" data-id="metaux" data-cat="industry">
         <circle cx="340" cy="370" r="36" fill="rgba(255,107,107,0.08)" stroke="rgba(255,120,100,0.45)" stroke-width="1.6"/>
         <text x="340" y="365" text-anchor="middle" font-size="12" fill="rgba(255,145,110,0.88)" font-weight="500">Métaux</text>
         <text x="340" y="382" text-anchor="middle" font-size="12" fill="rgba(255,145,110,0.88)" font-weight="500">Rares</text>
       </g>
 
-      <!-- Uranium -->
       <g class="node-group" data-id="uranium" data-cat="industry">
         <circle cx="192" cy="535" r="34" fill="rgba(255,107,107,0.08)" stroke="rgba(255,80,80,0.48)" stroke-width="1.6"/>
         <text x="192" y="530" text-anchor="middle" font-size="14" fill="rgba(255,110,110,0.92)">⚛</text>
         <text x="192" y="548" text-anchor="middle" font-size="12" fill="rgba(255,115,115,0.88)" font-weight="500">Uranium</text>
       </g>
 
-      <!-- Tangret -->
       <g class="node-group" data-id="tangret" data-cat="industry">
         <rect x="36" y="340" width="168" height="54" rx="9" fill="rgba(255,107,107,0.07)" stroke="rgba(255,107,107,0.28)" stroke-width="1.4"/>
         <text x="120" y="362" text-anchor="middle" font-size="12" fill="rgba(255,135,110,0.88)">Tangret /</text>
         <text x="120" y="380" text-anchor="middle" font-size="12" fill="rgba(255,135,110,0.88)">Critical Metals Corp</text>
       </g>
 
-      <!-- Amitsoq -->
       <g class="node-group" data-id="amitsoq" data-cat="industry">
         <rect x="36" y="416" width="160" height="54" rx="9" fill="rgba(105,219,124,0.07)" stroke="rgba(105,219,124,0.28)" stroke-width="1.4"/>
         <text x="116" y="438" text-anchor="middle" font-size="12" fill="rgba(120,219,130,0.88)">Amitsoq Graphite</text>
         <text x="116" y="456" text-anchor="middle" font-size="12" fill="rgba(120,219,130,0.75)">GreenRoc</text>
       </g>
 
-      <!-- Greenland Connect -->
       <g class="node-group" data-id="greenland-connect" data-cat="territory">
         <rect x="1240" y="372" width="175" height="56" rx="9" fill="rgba(100,181,246,0.08)" stroke="rgba(100,181,246,0.38)" stroke-width="1.8"/>
         <text x="1327" y="396" text-anchor="middle" font-size="12.5" fill="var(--accent)" font-weight="600">Greenland</text>
         <text x="1327" y="415" text-anchor="middle" font-size="12.5" fill="var(--accent)" font-weight="600">Connect</text>
       </g>
 
-      <!-- Tusass -->
       <g class="node-group" data-id="tusass" data-cat="territory">
         <rect x="1445" y="372" width="180" height="56" rx="9" fill="rgba(100,181,246,0.06)" stroke="rgba(100,181,246,0.28)" stroke-width="1.5"/>
         <text x="1535" y="396" text-anchor="middle" font-size="12.5" fill="rgba(100,181,246,0.88)">Tusass</text>
         <text x="1535" y="415" text-anchor="middle" font-size="12.5" fill="rgba(100,181,246,0.88)">Connect Vision</text>
       </g>
 
-      <!-- Data Centers -->
       <g class="node-group" data-id="datacenters" data-cat="industry">
         <rect x="1240" y="448" width="168" height="54" rx="9" fill="rgba(100,181,246,0.06)" stroke="rgba(100,181,246,0.22)" stroke-width="1.4"/>
         <text x="1324" y="471" text-anchor="middle" font-size="12.5" fill="rgba(100,181,246,0.8)">Data Centers</text>
         <text x="1324" y="489" text-anchor="middle" font-size="12.5" fill="rgba(100,181,246,0.8)">/ Cloud</text>
       </g>
 
-      <!-- Géants du Cloud — moved lower to avoid overlap -->
       <g class="node-group" data-id="cloud" data-cat="industry">
         <circle cx="1570" cy="510" r="42" fill="rgba(255,107,107,0.08)" stroke="rgba(255,107,107,0.38)" stroke-width="1.7"/>
         <text x="1570" y="503" text-anchor="middle" font-size="12.5" fill="rgba(255,145,120,0.92)" font-weight="500">Géants</text>
         <text x="1570" y="522" text-anchor="middle" font-size="12.5" fill="rgba(255,145,120,0.92)" font-weight="500">du Cloud</text>
       </g>
 
-      <!-- Communautés Locales -->
       <g class="node-group" data-id="communautes" data-cat="civil">
         <circle cx="910" cy="772" r="44" fill="rgba(204,93,232,0.1)" stroke="var(--c-territory)" stroke-width="2.1"/>
         <text x="910" y="762" text-anchor="middle" font-size="12.5" fill="var(--c-territory)" font-weight="600">Communautés</text>
@@ -545,75 +471,63 @@
         <text x="910" y="796" text-anchor="middle" font-size="11" fill="rgba(204,93,232,0.65)">Peuples inuits</text>
       </g>
 
-      <!-- Populations Locales -->
       <g class="node-group" data-id="populations" data-cat="civil">
         <circle cx="395" cy="782" r="36" fill="rgba(105,219,124,0.08)" stroke="rgba(105,219,124,0.38)" stroke-width="1.7"/>
         <text x="395" y="778" text-anchor="middle" font-size="12" fill="rgba(120,219,130,0.92)" font-weight="500">Populations</text>
         <text x="395" y="796" text-anchor="middle" font-size="12" fill="rgba(120,219,130,0.92)" font-weight="500">Locales</text>
       </g>
 
-      <!-- Narsaq -->
       <g class="node-group" data-id="narsaq" data-cat="territory">
         <circle cx="610" cy="852" r="30" fill="rgba(204,93,232,0.08)" stroke="rgba(204,93,232,0.4)" stroke-width="1.5"/>
         <text x="610" y="856" text-anchor="middle" font-size="13" fill="rgba(204,93,232,0.88)" font-weight="500">Narsaq</text>
       </g>
 
-      <!-- Médias -->
       <g class="node-group" data-id="medias" data-cat="civil">
         <circle cx="190" cy="858" r="32" fill="rgba(105,219,124,0.08)" stroke="rgba(105,219,124,0.38)" stroke-width="1.5"/>
         <text x="190" y="862" text-anchor="middle" font-size="13" fill="rgba(120,219,130,0.88)" font-weight="500">MÉDIAS</text>
       </g>
 
-      <!-- ONG -->
       <g class="node-group" data-id="ong" data-cat="civil">
         <circle cx="590" cy="778" r="34" fill="rgba(105,219,124,0.08)" stroke="rgba(105,219,124,0.4)" stroke-width="1.6"/>
         <text x="590" y="774" text-anchor="middle" font-size="12.5" fill="rgba(120,219,130,0.92)" font-weight="500">ONG</text>
         <text x="590" y="792" text-anchor="middle" font-size="12.5" fill="rgba(120,219,130,0.92)" font-weight="500">Écologistes</text>
       </g>
 
-      <!-- Environnement -->
       <g class="node-group" data-id="environnement" data-cat="territory">
         <circle cx="1090" cy="762" r="34" fill="rgba(204,93,232,0.08)" stroke="rgba(204,93,232,0.38)" stroke-width="1.5"/>
         <text x="1090" y="758" text-anchor="middle" font-size="12" fill="rgba(204,93,232,0.88)" font-weight="500">Environ-</text>
         <text x="1090" y="776" text-anchor="middle" font-size="12" fill="rgba(204,93,232,0.88)" font-weight="500">nement</text>
       </g>
 
-      <!-- Climatologues -->
       <g class="node-group" data-id="climatologues" data-cat="science">
         <circle cx="1280" cy="808" r="34" fill="rgba(255,224,102,0.08)" stroke="rgba(255,224,102,0.38)" stroke-width="1.5"/>
         <text x="1280" y="804" text-anchor="middle" font-size="12" fill="rgba(255,224,102,0.92)" font-weight="500">Climato-</text>
         <text x="1280" y="822" text-anchor="middle" font-size="12" fill="rgba(255,224,102,0.92)" font-weight="500">logues</text>
       </g>
 
-      <!-- Scientifiques -->
       <g class="node-group" data-id="scientifiques" data-cat="science">
         <circle cx="1110" cy="862" r="34" fill="rgba(255,224,102,0.08)" stroke="rgba(255,224,102,0.4)" stroke-width="1.5"/>
         <text x="1110" y="858" text-anchor="middle" font-size="12.5" fill="rgba(255,224,102,0.92)" font-weight="500">Scienti-</text>
         <text x="1110" y="876" text-anchor="middle" font-size="12.5" fill="rgba(255,224,102,0.92)" font-weight="500">fiques</text>
       </g>
 
-      <!-- EIA -->
       <g class="node-group" data-id="eia" data-cat="science">
         <circle cx="1375" cy="862" r="36" fill="rgba(255,224,102,0.08)" stroke="rgba(255,224,102,0.38)" stroke-width="1.5"/>
         <text x="1375" y="858" text-anchor="middle" font-size="12.5" fill="rgba(255,224,102,0.88)" font-weight="500">EIA /</text>
         <text x="1375" y="876" text-anchor="middle" font-size="12.5" fill="rgba(255,224,102,0.88)" font-weight="500">Rapports</text>
       </g>
 
-      <!-- Submarine cable -->
       <line x1="975" y1="500" x2="1238" y2="395" stroke="rgba(100,181,246,0.22)" stroke-width="1.2" stroke-dasharray="3,4"/>
       <text x="1080" y="430" font-size="10.5" fill="rgba(100,181,246,0.42)" transform="rotate(-24,1080,430)">Submarine cable</text>
     </svg>
   </div>
 
-  <!-- DETAIL PANEL — overlay, anchored inside map-wrapper -->
   <div id="detail-panel">
-    <!-- Collapse tab: full height, left edge of panel -->
     <div id="collapse-tab" title="Ouvrir / Fermer le panneau">
       <svg class="tab-icon" viewBox="0 0 12 22" xmlns="http://www.w3.org/2000/svg">
         <polyline points="9,2 3,11 9,20" fill="none" stroke="#64b5f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <!-- Panel content -->
     <div id="panel-body">
       <div id="panel-header">
         <div id="d-badge" class="d-badge"></div>
@@ -624,9 +538,8 @@
       </div>
     </div>
   </div>
-</div><!-- end map-wrapper -->
+</div>
 
-<!-- TOOLTIP -->
 <div id="tooltip">
   <div class="tt-title" id="tt-title"></div>
   <div class="tt-cat" id="tt-cat"></div>
@@ -635,7 +548,6 @@
 </div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────
 const nodes = {
   groenland:{label:"Groenland",cat:"territory",catLabel:"Territoire / Enjeu Central",color:"#64b5f6",desc:"Île autonome danoise, au carrefour des intérêts géopolitiques mondiaux.",details:{contexte:"Le Groenland est la plus grande île du monde (2,1 M km²), avec ~55 000 habitants majoritairement inuits. Son sous-sol renferme des gisements colossaux de terres rares, d'uranium et de minéraux critiques. Le changement climatique accélère l'ouverture de nouvelles routes maritimes arctiques.",enjeux:"Indépendance potentielle, exploitation des ressources, souveraineté arctique, droits des peuples autochtones, base militaire américaine de Pituffik.",relations:[{target:"Danemark",type:"regulation",label:"Supervision constitutionnelle"},{target:"USA/OTAN",type:"influence",label:"Présence militaire, sécurisation"},{target:"UE",type:"support",label:"Partenariats ressources critiques (CRMA)"},{target:"Chine",type:"finance",label:"Tentatives d'investissements miniers"},{target:"Russie",type:"tension",label:"Compétition arctique"}],tags:["Arctique","Ressources","Autonomie","OTAN","Terres rares"]}},
   danemark:{label:"Danemark",cat:"state",catLabel:"État souverain",color:"#e8a045",desc:"Puissance souveraine du Groenland, supervise les affaires étrangères et la défense.",details:{contexte:"Le Royaume du Danemark maintient la souveraineté formelle sur le Groenland tout en lui accordant une large autonomie interne depuis 1979. La relation est source de tensions croissantes face aux velléités d'indépendance.",enjeux:"Maintien de la souveraineté arctique, gestion des pressions américaines et chinoises, financement du Groenland (~600M€/an), processus d'autodétermination.",relations:[{target:"Groenland",type:"regulation",label:"Supervision constitutionnelle"},{target:"UE",type:"support",label:"Membre fondateur"},{target:"USA/OTAN",type:"support",label:"Alliance OTAN, Base Pituffik"}],tags:["OTAN","Souveraineté","Arctique","UE"]}},
@@ -675,7 +587,6 @@ const catColors={state:"#7986ff",industry:"#ff6b6b",civil:"#69db7c",science:"#ff
 const relColors={finance:"#69db7c",regulation:"#7986ff",influence:"#ff6b6b",support:"#cc5de8",expertise:"#ffe066",tension:"#ff9a5c"};
 const relLabels={finance:"Financement",regulation:"Régulation",influence:"Influence",support:"Soutien",expertise:"Expertise",tension:"Tension"};
 
-// ── PANEL SIZING: match map-wrapper height ─────────────────────
 function syncPanelHeight() {
   const wrapper = document.getElementById('map-wrapper');
   const panel = document.getElementById('detail-panel');
@@ -684,10 +595,8 @@ function syncPanelHeight() {
 }
 window.addEventListener('resize', syncPanelHeight);
 window.addEventListener('load', syncPanelHeight);
-// Also re-sync after SVG renders (rAF)
 requestAnimationFrame(() => { requestAnimationFrame(syncPanelHeight); });
 
-// ── TOOLTIP ────────────────────────────────────────────────────
 const tooltip = document.getElementById('tooltip');
 const ttTitle = document.getElementById('tt-title');
 const ttCat   = document.getElementById('tt-cat');
@@ -711,7 +620,6 @@ function moveTooltip(e) {
 }
 function hideTooltip() { tooltip.classList.remove('visible'); }
 
-// ── DETAIL PANEL ───────────────────────────────────────────────
 const detailPanel  = document.getElementById('detail-panel');
 const collapseTab  = document.getElementById('collapse-tab');
 const dBadge       = document.getElementById('d-badge');
@@ -762,7 +670,6 @@ function showDetail(id) {
   detailPanel.classList.add('open');
 }
 
-// ── NODE EVENTS ────────────────────────────────────────────────
 document.querySelectorAll('.node-group').forEach(el => {
   const id = el.dataset.id;
   el.addEventListener('mouseenter', e => showTooltip(e, id));
@@ -771,7 +678,6 @@ document.querySelectorAll('.node-group').forEach(el => {
   el.addEventListener('click', () => { hideTooltip(); showDetail(id); });
 });
 
-// ── FILTERS ────────────────────────────────────────────────────
 let activeCats = new Set(['state','industry','civil','science','territory']);
 let activeRels = new Set(['finance','regulation','influence','support','expertise','tension']);
 

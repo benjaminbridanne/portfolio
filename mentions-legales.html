@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Thème : clair par défaut, sombre seulement si le visiteur l'a choisi. Appliqué avant l'affichage. -->
   <script>
     try {
       if (localStorage.getItem('bb-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch { /* Stockage indisponible : thème clair par défaut. */ }
+    } catch {  }
   </script>
   <title>Mentions légales - Benjamin Bridanne</title>
   <meta name="description"
@@ -29,9 +28,6 @@
   <link rel="preload" href="fonts/mona-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/marque.css" />
   <style>
-    /* =========================================================
-       TOKENS (identiques aux autres pages)
-       ========================================================= */
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -42,7 +38,6 @@
       --sun-moon: var(--bleu-200);
     }
 
-    /* -------- Light mode -------- */
     [data-theme="light"] {
       --bg: var(--papier);
       --bg-halo-1: transparent;
@@ -66,7 +61,6 @@
       --nav-border: var(--contour);
     }
 
-    /* -------- Dark mode -------- */
     [data-theme="dark"] {
       --bg: var(--encre);
       --bg-halo-1: transparent;
@@ -90,9 +84,6 @@
       --nav-border: var(--bleu-800);
     }
 
-    /* =========================================================
-       BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -155,9 +146,6 @@
       border: 0;
     }
 
-    /* =========================================================
-       CONTENU MENTIONS LEGALES
-       ========================================================= */
     .legal-main {
       max-width: 780px;
       margin: 0 auto;
@@ -227,7 +215,6 @@
       line-height: 1.65;
     }
 
-    /* Désactivation de la mesure d'audience : état et bouton en capsule */
     .audience-control {
       display: flex;
       flex-wrap: wrap;
@@ -270,13 +257,6 @@
       color: var(--text-muted);
     }
 
-    /* =========================================================
-       FOOTER (identique aux autres pages)
-       ========================================================= */
-
-    /* =========================================================
-       RESPONSIVE
-       ========================================================= */
     @media (max-width: 640px) {
       .legal-main { padding: 40px 20px 32px; }
     }
@@ -289,9 +269,6 @@
 
 <body>
 
-  <!-- =============================================================
-       NAV STICKY
-       ============================================================= -->
   <header class="site-header">
     <a class="brand" href="/" aria-label="Accueil, Brief &amp; Bold">
       <span class="brand-brief" aria-hidden="true">brief&amp;</span><span class="brand-bold" aria-hidden="true">BOLD</span>
@@ -320,9 +297,6 @@
     </button>
   </header>
 
-  <!-- =============================================================
-       CONTENU
-       ============================================================= -->
   <main class="legal-main" id="top">
     <p class="legal-eyebrow">Informations légales</p>
     <h1 class="legal-title">Mentions légales</h1>
@@ -488,9 +462,6 @@
     <p class="legal-updated">Dernière mise à jour : octobre 2026</p>
   </main>
 
-  <!-- =============================================================
-       FOOTER MINIMAL
-       ============================================================= -->
   <footer class="site-footer">
     <p class="footer-identity">Benjamin Bridanne, chargé de communication digitale</p>
     <div class="footer-links">
@@ -504,9 +475,6 @@
 
   <script>
 
-    /* =========================================================
-       MESURE D'AUDIENCE - clé localStorage umami.disabled lue par Umami
-       ========================================================= */
     (function () {
       const KEY = 'umami.disabled';
       const status = document.getElementById('audience-status');
@@ -533,13 +501,13 @@
       }
 
       disableBtn.addEventListener('click', () => {
-        try { localStorage.setItem(KEY, '1'); } catch { /* Affiché par render(). */ }
+        try { localStorage.setItem(KEY, '1'); } catch {  }
         render();
         enableBtn.focus();
       });
 
       enableBtn.addEventListener('click', () => {
-        try { localStorage.removeItem(KEY); } catch { /* Affiché par render(). */ }
+        try { localStorage.removeItem(KEY); } catch {  }
         render();
         disableBtn.focus();
       });

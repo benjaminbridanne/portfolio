@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Thème : clair par défaut, sombre seulement si le visiteur l'a choisi. Appliqué avant l'affichage. -->
   <script>
     try {
       if (localStorage.getItem('bb-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch { /* Stockage indisponible : thème clair par défaut. */ }
+    } catch {  }
   </script>
   <title>La Place des Matériaux | Projet de Benjamin Bridanne</title>
   <meta name="description"
@@ -29,9 +28,6 @@
   <link rel="preload" href="fonts/mona-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/marque.css" />
   <style>
-    /* =========================================================
-       TOKENS (identiques à l'accueil : cohérence stricte)
-       ========================================================= */
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --radius: 22px;
@@ -45,7 +41,6 @@
       --sun-moon: var(--bleu-200);
     }
 
-    /* -------- Light mode -------- */
     [data-theme="light"] {
       --bg: var(--papier);
       --bg-halo-1: transparent;
@@ -79,7 +74,6 @@
       --pill-border: var(--bleu-200);
     }
 
-    /* -------- Dark mode -------- */
     [data-theme="dark"] {
       --bg: var(--encre);
       --bg-halo-1: transparent;
@@ -113,9 +107,6 @@
       --pill-border: var(--bleu-800);
     }
 
-    /* =========================================================
-       BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -185,9 +176,6 @@
       border: 0;
     }
 
-    /* =========================================================
-       CARD BASE (identique à l'accueil)
-       ========================================================= */
     .card {
       position: relative;
       border-radius: var(--radius);
@@ -250,9 +238,6 @@
       background: var(--card-bg-soft);
     }
 
-    /* =========================================================
-       CONTENEUR (la grille de l'étude de cas est dans css/fiche-projet.css)
-       ========================================================= */
     .project-main {
       max-width: var(--max-width);
       margin: 0 auto;
@@ -269,7 +254,6 @@
       letter-spacing: 0.14em;
     }
 
-    /* Étiquettes : une ligne de texte, 13 px */
     .hero-tags {
       font-size: 13px;
       line-height: 1.5;
@@ -280,8 +264,6 @@
       color: var(--bleu-200);
     }
 
-
-    /* Bouton pose sur une image : lisible dans les deux themes */
     .hero-action {
       position: absolute;
       bottom: 16px;
@@ -344,9 +326,6 @@
       background: var(--text-muted);
     }
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       ========================================================= */
     .zoom-btn {
       position: absolute;
       inset: 0;
@@ -427,14 +406,10 @@
       outline-offset: 3px;
     }
 
-    /* Le fond de page ne defile plus quand une modale est ouverte */
     body.is-locked {
       overflow: hidden;
     }
 
-    /* =========================================================
-       MODALE DE VEILLE COMPARATIVE
-       ========================================================= */
     .veille-dialog {
       width: min(760px, calc(100% - 32px));
       max-width: none;
@@ -454,7 +429,6 @@
       animation: veille-in 260ms var(--ease);
     }
 
-    /* Les variables ne sont pas heritees par ::backdrop sur tous les navigateurs */
     .veille-dialog::backdrop {
       background: rgba(11, 13, 18, 0.72);
       -webkit-backdrop-filter: blur(6px);
@@ -545,7 +519,6 @@
       margin-bottom: 10px;
     }
 
-    /* Indicateurs de synthese */
     .veille-stats {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -575,7 +548,6 @@
       line-height: 1.35;
     }
 
-    /* Liste des campagnes */
     .veille-list {
       list-style: none;
       display: flex;
@@ -701,7 +673,6 @@
       color: var(--text);
     }
 
-    /* Synthese */
     .veille-columns {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -716,9 +687,6 @@
       border-top: 1px solid var(--line);
     }
 
-    /* =========================================================
-       NAVIGATION ENTRE PROJETS (pager en bas de page)
-       ========================================================= */
     .project-pager {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -773,11 +741,6 @@
       color: var(--text);
     }
 
-    /* =========================================================
-       RESPONSIVE
-       ========================================================= */
-
-    /* Écrans très larges / 4K : même traitement que l'accueil */
     @media (min-width: 1800px) {
       :root {
         --gap: 20px;
@@ -793,7 +756,6 @@
       }
     }
 
-    /* Mobile */
     @media (max-width: 720px) {
 
       .project-main {
@@ -804,7 +766,6 @@
         grid-template-columns: 1fr;
       }
 
-      /* Modale : plein ecran ou presque */
       .veille-dialog {
         width: calc(100% - 20px);
         max-height: calc(100vh - 20px);
@@ -827,7 +788,6 @@
         grid-template-columns: 1fr;
       }
 
-      /* Le resultat passe sous le nom de la campagne */
       .veille-item summary {
         grid-template-columns: minmax(0, 1fr) 16px;
         gap: 6px 10px;
@@ -853,9 +813,6 @@
       }
     }
 
-    /* =========================================================
-       REDUCED MOTION
-       ========================================================= */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -883,9 +840,6 @@
 
 <body>
 
-  <!-- =============================================================
-       BARRE DE NAV STICKY : retour vers Réalisations, fil d’ariane, theme
-       ============================================================= -->
   <header class="site-header">
     <a class="brand" href="/" aria-label="Accueil, Brief &amp; Bold">
       <span class="brand-brief" aria-hidden="true">brief&amp;</span><span class="brand-bold" aria-hidden="true">BOLD</span>
@@ -917,7 +871,6 @@
   <main class="project-main" id="top">
     <div class="cs-grid">
 
-      <!-- ========== RANGÉE 1 · PRÉSENTATION ========== -->
       <article class="card cs-intro" aria-labelledby="hero-title">
         <p class="note-main">La Place des Matériaux :</p>
         <h1 class="cs-title" id="hero-title">
@@ -943,7 +896,6 @@
         </dl>
       </article>
 
-      <!-- ========== RANGÉE 1 · VISUEL PRINCIPAL ET PAGE WEB ========== -->
       <div class="card cs-visual">
         <img class="cs-img" src="Images/campagne-couverture-1200.webp"
           srcset="Images/campagne-couverture-800.webp 800w, Images/campagne-couverture-1200.webp 1200w"
@@ -954,7 +906,6 @@
           aria-label="Agrandir l’image : page web de la campagne affichée sur un écran d’ordinateur"></button>
       </div>
 
-      <!-- ========== RANGÉE 2 · LE DÉFI ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="defi-title">
         <h2 class="cs-lead" id="defi-title">Une jeune coopérative de bénévoles, sans salarié dédié à la communication, devait convaincre le grand public
           de réunir 70&nbsp;000&nbsp;€.</h2>
@@ -965,7 +916,6 @@
         </p>
       </article>
 
-      <!-- ========== RANGÉE 2 · MA RÉPONSE ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="reponse-title">
         <h2 class="cs-reponse-title" id="reponse-title">ma réponse&nbsp;:</h2>
         <ol class="cs-steps">
@@ -978,7 +928,6 @@
         </ol>
       </article>
 
-      <!-- ========== RANGÉE 2 · EN CHIFFRES ========== -->
       <article class="card cs-step cs-step--trio cs-result" aria-labelledby="chiffres-title">
         <p class="cs-result-note">au final&nbsp;:</p>
         <h2 class="cs-result-title" id="chiffres-title">En chiffres</h2>
@@ -997,10 +946,8 @@
         <p class="sr-only">70 000 € objectif de collecte auprès du grand public</p>
       </article>
 
-      <!-- ========== RANGÉE 3 · GALERIE EN MOSAÏQUE ========== -->
       <div class="cs-mosaic">
 
-        <!-- Colonne 1 : mailing de lancement, sur deux lignes -->
         <div class="card cs-media cs-media--tall">
           <img class="cs-img cs-img--top" src="Images/campagne-brevo-600.webp"
             srcset="Images/campagne-brevo-600.webp 600w, Images/campagne-brevo-1000.webp 1000w, Images/campagne-brevo-1400.webp 1400w"
@@ -1012,7 +959,6 @@
           <span class="cs-media-label" aria-hidden="true">Mailing de lancement</span>
         </div>
 
-        <!-- Colonne 2 : banque d'idées et calendrier éditorial, sur deux lignes -->
         <div class="card cs-media cs-media--tall">
           <img class="cs-img cs-img--top" src="Images/campagne-calendrier-600.webp"
             srcset="Images/campagne-calendrier-600.webp 600w, Images/campagne-calendrier-1000.webp 1000w, Images/campagne-calendrier-1400.webp 1400w"
@@ -1028,7 +974,6 @@
           <span class="cs-media-label" aria-hidden="true">Banque d’idées</span>
         </div>
 
-        <!-- Colonne 3, ligne 1 : veille comparative -->
         <div class="card cs-media">
           <img class="cs-img" src="Images/campagne-veille-600.webp"
             srcset="Images/campagne-veille-600.webp 600w, Images/campagne-veille-1000.webp 1000w, Images/campagne-veille-1200.webp 1200w"
@@ -1050,7 +995,6 @@
           <span class="cs-media-label" aria-hidden="true">Veille comparative</span>
         </div>
 
-        <!-- Colonne 4, ligne 1 : affiche -->
         <div class="card cs-media">
           <img class="cs-img cs-img--top" src="Images/campagne-affiche-600.webp"
             srcset="Images/campagne-affiche-600.webp 600w, Images/campagne-affiche-1000.webp 1000w, Images/campagne-affiche-1122.webp 1122w"
@@ -1062,7 +1006,6 @@
           <span class="cs-media-label" aria-hidden="true">Affiche</span>
         </div>
 
-        <!-- Colonne 3, ligne 2 : plaquette financière recto -->
         <div class="card cs-media">
           <img class="cs-img" src="Images/campagne-plaquette-recto-600.webp"
             srcset="Images/campagne-plaquette-recto-600.webp 600w, Images/campagne-plaquette-recto-1000.webp 1000w, Images/campagne-plaquette-recto-1400.webp 1400w"
@@ -1074,7 +1017,6 @@
           <span class="cs-media-label" aria-hidden="true">Plaquette financière, recto</span>
         </div>
 
-        <!-- Colonne 4, ligne 2 : plaquette financière verso -->
         <div class="card cs-media">
           <img class="cs-img" src="Images/campagne-plaquette-verso-600.webp"
             srcset="Images/campagne-plaquette-verso-600.webp 600w, Images/campagne-plaquette-verso-1000.webp 1000w, Images/campagne-plaquette-verso-1400.webp 1400w"
@@ -1088,7 +1030,6 @@
 
       </div>
 
-      <!-- ========== RANGÉE 4 · APPEL À L'ACTION ========== -->
       <aside class="card cs-cta" aria-label="Me contacter">
         <div class="cs-cta-text">
           <p class="cs-cta-title">Vous préparez une campagne de financement&nbsp;?</p>
@@ -1099,7 +1040,6 @@
         </a>
       </aside>
 
-      <!-- ========== RANGÉE 4 · NAVIGATION ENTRE PROJETS ========== -->
       <nav class="project-pager" aria-label="Navigation entre les projets">
         <a href="/projet-communication-culturelle" class="pager-link pager-prev">
           <span class="pager-text">
@@ -1119,9 +1059,6 @@
     </div>
   </main>
 
-  <!-- =============================================================
-       MODALE D’AGRANDISSEMENT
-       ============================================================= -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <p class="sr-only" id="lightbox-title">Image agrandie</p>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer l’image agrandie">
@@ -1134,11 +1071,6 @@
     <img class="lightbox-img" id="lightbox-img" src="" alt="" />
   </div>
 
-  <!-- =============================================================
-       MODALE DE VEILLE COMPARATIVE
-       Contenu repris du fichier de veille « Financement participatif :
-       analyse de 10 campagnes de coopératives ».
-       ============================================================= -->
   <dialog class="veille-dialog" id="veille-dialog" aria-labelledby="veille-title">
     <header class="veille-head">
       <div class="veille-head-text">
@@ -1157,7 +1089,6 @@
 
     <div class="veille-body">
 
-      <!-- Indicateurs -->
       <section aria-labelledby="veille-stats-title">
         <h3 class="veille-section-title" id="veille-stats-title">Synthèse</h3>
         <dl class="veille-stats">
@@ -1180,7 +1111,6 @@
         </dl>
       </section>
 
-      <!-- Campagnes -->
       <section aria-labelledby="veille-list-title">
         <h3 class="veille-section-title" id="veille-list-title">Les dix campagnes</h3>
         <ul class="veille-list">
@@ -1663,7 +1593,6 @@
         </ul>
       </section>
 
-      <!-- Tendances et recommandations -->
       <div class="veille-columns">
         <section aria-labelledby="veille-trends-title">
           <h3 class="veille-section-title" id="veille-trends-title">Tendances observées</h3>
@@ -1697,9 +1626,6 @@
     </div>
   </dialog>
 
-  <!-- =============================================================
-       FOOTER MINIMAL
-       ============================================================= -->
   <footer class="site-footer">
     <p class="footer-identity">Benjamin Bridanne, chargé de communication digitale</p>
     <div class="footer-links">
@@ -1713,11 +1639,6 @@
 
   <script>
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       Modale accessible : Echap, clic sur le fond, croix.
-       Le focus entre dans la modale puis revient au declencheur.
-       ========================================================= */
     (function () {
       const lightbox = document.getElementById('lightbox');
       const image = document.getElementById('lightbox-img');
@@ -1778,11 +1699,6 @@
       });
     })();
 
-    /* =========================================================
-       VEILLE COMPARATIVE
-       <dialog> natif : le reste de la page devient inerte,
-       Echap ferme, le focus revient sur le bouton d’ouverture.
-       ========================================================= */
     (function () {
       const dialog = document.getElementById('veille-dialog');
       const openBtn = document.getElementById('veille-open');
@@ -1800,7 +1716,6 @@
 
       closeBtn.addEventListener('click', () => dialog.close());
 
-      /* Clic sur le fond assombri : la cible est la modale elle-meme */
       dialog.addEventListener('click', event => {
         if (event.target === dialog) dialog.close();
       });

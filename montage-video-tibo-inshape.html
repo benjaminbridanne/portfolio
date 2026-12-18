@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Thème : clair par défaut, sombre seulement si le visiteur l'a choisi. Appliqué avant l'affichage. -->
   <script>
     try {
       if (localStorage.getItem('bb-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch { /* Stockage indisponible : thème clair par défaut. */ }
+    } catch {  }
   </script>
   <title>Montage vidéo : défi de montage YouTube | Benjamin Bridanne</title>
   <meta name="description"
@@ -29,9 +28,6 @@
   <link rel="preload" href="fonts/mona-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/marque.css" />
   <style>
-    /* =========================================================
-       TOKENS (identiques à l'accueil : cohérence stricte)
-       ========================================================= */
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --radius: 22px;
@@ -45,7 +41,6 @@
       --sun-moon: var(--bleu-200);
     }
 
-    /* -------- Light mode -------- */
     [data-theme="light"] {
       --bg: var(--papier);
       --bg-halo-1: transparent;
@@ -78,7 +73,6 @@
       --pill-border: var(--bleu-200);
     }
 
-    /* -------- Dark mode -------- */
     [data-theme="dark"] {
       --bg: var(--encre);
       --bg-halo-1: transparent;
@@ -111,9 +105,6 @@
       --pill-border: var(--bleu-800);
     }
 
-    /* =========================================================
-       BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -183,9 +174,6 @@
       border: 0;
     }
 
-    /* =========================================================
-       CARD BASE (identique à l'accueil)
-       ========================================================= */
     .card {
       position: relative;
       border-radius: var(--radius);
@@ -248,9 +236,6 @@
       background: var(--card-bg-soft);
     }
 
-    /* =========================================================
-       CONTENEUR (la grille de l'étude de cas est dans css/fiche-projet.css)
-       ========================================================= */
     .project-main {
       max-width: var(--max-width);
       margin: 0 auto;
@@ -259,7 +244,6 @@
       z-index: 1;
     }
 
-    /* Étiquettes : une ligne de texte, 13 px */
     .hero-tags {
       font-size: 13px;
       line-height: 1.5;
@@ -270,8 +254,6 @@
       color: var(--bleu-200);
     }
 
-
-    /* Bouton pose sur la photographie : lisible dans les deux themes */
     .hero-action {
       position: absolute;
       bottom: 16px;
@@ -308,9 +290,6 @@
       outline-offset: 3px;
     }
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       ========================================================= */
     .zoom-btn {
       position: absolute;
       inset: 0;
@@ -391,12 +370,10 @@
       outline-offset: 3px;
     }
 
-    /* Le fond de page ne defile plus quand la modale est ouverte */
     body.is-locked {
       overflow: hidden;
     }
 
-    /* Mention YouTube sous les lecteurs, visible avant tout lancement */
     .cs-video-notice {
       margin-top: 14px;
     }
@@ -408,11 +385,6 @@
       white-space: nowrap;
     }
 
-    /* =========================================================
-       RESPONSIVE
-       ========================================================= */
-
-    /* Écrans très larges / 4K : même traitement que l'accueil */
     @media (min-width: 1800px) {
       :root {
         --gap: 20px;
@@ -428,7 +400,6 @@
       }
     }
 
-    /* Mobile */
     @media (max-width: 720px) {
 
       .project-main {
@@ -436,9 +407,6 @@
       }
     }
 
-    /* =========================================================
-       REDUCED MOTION
-       ========================================================= */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -458,9 +426,6 @@
       }
     }
 
-    /* =========================================================
-   NAVIGATION ENTRE PROJETS (pager en bas de page)
-   ========================================================= */
     .project-pager {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -515,7 +480,6 @@
       color: var(--text);
     }
 
-    /* Responsive : sur mobile, on empile */
     @media (max-width: 720px) {
       .project-pager {
         grid-template-columns: 1fr;
@@ -530,9 +494,6 @@
 
 <body>
 
-  <!-- =============================================================
-       BARRE DE NAV STICKY : retour vers Réalisations, fil d’ariane, theme
-       ============================================================= -->
   <header class="site-header">
     <a class="brand" href="/" aria-label="Accueil, Brief &amp; Bold">
       <span class="brand-brief" aria-hidden="true">brief&amp;</span><span class="brand-bold" aria-hidden="true">BOLD</span>
@@ -561,11 +522,9 @@
     </button>
   </header>
 
-
   <main class="project-main" id="top">
     <div class="cs-grid">
 
-      <!-- ========== RANGÉE 1 · PRÉSENTATION ========== -->
       <article class="card cs-intro" aria-labelledby="hero-title">
         <p class="note-main">défi de montage YouTube :</p>
         <h1 class="cs-title" id="hero-title">
@@ -589,13 +548,11 @@
         </dl>
       </article>
 
-      <!-- ========== RANGÉE 1 · VISUEL PRINCIPAL ========== -->
       <div class="card cs-visual">
         <img class="cs-img" src="Images/couverture-montage-TiboInShape.webp"
           alt="Capture du logiciel de montage : la vidéo en cours d’édition, avec les plans, les titres, la musique et les effets sonores sur la timeline" loading="eager" />
       </div>
 
-      <!-- ========== RANGÉE 2 · LE CONTEXTE ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="contexte-title">
         <h2 class="cs-lead" id="contexte-title">Un brief réel, avec le niveau d'exigence d'une chaîne à très forte audience.</h2>
         <p class="cs-body">
@@ -605,7 +562,6 @@
         </p>
       </article>
 
-      <!-- ========== RANGÉE 2 · CE QUE J'AI RÉALISÉ ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="realise-title">
         <h2 class="cs-reponse-title" id="realise-title">ma réponse&nbsp;:</h2>
         <ol class="cs-steps">
@@ -621,7 +577,6 @@
         </ol>
       </article>
 
-      <!-- ========== RANGÉE 2 · L'OBJECTIF ========== -->
       <article class="card cs-step cs-step--trio cs-result" aria-labelledby="objectif-title">
         <p class="cs-result-note">au final&nbsp;:</p>
         <h2 class="cs-result-title" id="objectif-title">Partir d'images brutes et en faire une vidéo dynamique, lisible et agréable à regarder jusqu'au bout.</h2>
@@ -634,13 +589,10 @@
         <p class="sr-only">1 min 16 de vidéo finale, tirée de 1 min 39 de rushes bruts</p>
       </article>
 
-      <!-- ========== RANGÉE 3 · LA VIDÉO ==========
-           Façade légère : l'iframe YouTube (nocookie) n'est créée qu'au clic. -->
       <section class="card cs-method cs-media-section" id="video" aria-labelledby="video-title">
         <div class="cs-method-head">
           <div class="cs-title-group">
             <h2 class="cs-label" id="video-title">La vidéo</h2>
-            <!-- La miniature du rush vient de YouTube : elle n'est chargée qu'au choix de cette version -->
             <span class="cs-switch" role="group" aria-label="Version de la vidéo" data-target="player-main">
               <button type="button" class="cs-switch-btn" aria-pressed="true" data-youtube-id="LgvOkOeRiMI"
                 data-title="Montage vidéo : défi de montage YouTube" data-duration="1:16"
@@ -671,7 +623,6 @@
           </figure>
 
           <figure class="cs-player cs-player--vertical">
-            <!-- YouTube Shorts : même façade que la version 16:9, miniature locale recadrée sur le visage -->
             <div class="cs-player-frame">
               <img class="cs-player-poster" src="Images/miniature-montage-TiboInShape.webp" alt="" loading="lazy" />
               <button type="button" class="cs-play" data-youtube-id="wVi-2SquTrY"
@@ -689,7 +640,6 @@
         </div>
       </section>
 
-      <!-- ========== RANGÉE 4 · CE QUE CE PROJET MONTRE ========== -->
       <section class="card cs-method" aria-labelledby="montre-title">
         <div class="cs-method-head">
           <h2 class="cs-label" id="montre-title">Ce que ce projet montre</h2>
@@ -729,7 +679,6 @@
         réalisé à titre d'exercice.
       </p>
 
-      <!-- ========== RANGÉE 5 · APPEL À L'ACTION ========== -->
       <aside class="card cs-cta" aria-label="Me contacter">
         <div class="cs-cta-text">
           <p class="cs-cta-title">Envie de communiquer en vidéo&nbsp;?</p>
@@ -741,7 +690,6 @@
         </a>
       </aside>
 
-      <!-- ========== RANGÉE 5 · NAVIGATION ENTRE PROJETS ========== -->
       <nav class="project-pager" aria-label="Navigation entre les projets">
         <a href="/projet-handi-tolosa" class="pager-link pager-prev">
           <span class="pager-text">
@@ -761,9 +709,6 @@
     </div>
   </main>
 
-  <!-- =============================================================
-       MODALE D’AGRANDISSEMENT
-       ============================================================= -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <p class="sr-only" id="lightbox-title">Image agrandie</p>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer l’image agrandie">
@@ -776,9 +721,6 @@
     <img class="lightbox-img" id="lightbox-img" src="" alt="" />
   </div>
 
-  <!-- =============================================================
-       FOOTER MINIMAL
-       ============================================================= -->
   <footer class="site-footer">
     <p class="footer-identity">Benjamin Bridanne, chargé de communication digitale</p>
     <div class="footer-links">
@@ -792,11 +734,6 @@
 
   <script>
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       Modale accessible : Echap, clic sur le fond, croix.
-       Le focus entre dans la modale puis revient au declencheur.
-       ========================================================= */
     (function () {
       const lightbox = document.getElementById('lightbox');
       const image = document.getElementById('lightbox-img');
@@ -839,7 +776,6 @@
 
       closeBtn.addEventListener('click', close);
 
-      /* Clic sur le fond assombri, jamais sur l’image elle-meme */
       lightbox.addEventListener('click', event => {
         if (event.target === lightbox) close();
       });
@@ -851,7 +787,6 @@
           close();
           return;
         }
-        /* La croix est le seul element focusable : le focus y reste */
         if (event.key === 'Tab') {
           event.preventDefault();
           closeBtn.focus();
@@ -859,13 +794,6 @@
       });
     })();
 
-    /* =========================================================
-       LECTEUR YOUTUBE : FAÇADE LÉGÈRE
-       Aucune requête vers YouTube avant le clic. L'iframe
-       (domaine youtube-nocookie) remplace la miniature au clic.
-       Le sélecteur Rush brut / Version montée remet une façade
-       dans le même cadre, ce qui arrête la vidéo en cours.
-       ========================================================= */
     (function () {
       function play(frame, video) {
         const iframe = document.createElement('iframe');
@@ -873,7 +801,6 @@
         iframe.title = video.title;
         iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
         iframe.allowFullscreen = true;
-        /* Sans l'origine de la page, YouTube refuse la lecture (erreur 153) */
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         frame.replaceChildren(iframe);
         iframe.focus();

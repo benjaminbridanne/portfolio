@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Thème : clair par défaut, sombre seulement si le visiteur l'a choisi. Appliqué avant l'affichage. -->
   <script>
     try {
       if (localStorage.getItem('bb-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch { /* Stockage indisponible : thème clair par défaut. */ }
+    } catch {  }
   </script>
   <title>Festival SOUND : identité visuelle | Benjamin Bridanne</title>
   <meta name="description"
@@ -29,9 +28,6 @@
   <link rel="preload" href="fonts/mona-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/marque.css" />
   <style>
-    /* =========================================================
-       TOKENS (identiques à l'accueil : cohérence stricte)
-       ========================================================= */
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --radius: 22px;
@@ -45,7 +41,6 @@
       --sun-moon: var(--bleu-200);
     }
 
-    /* -------- Light mode -------- */
     [data-theme="light"] {
       --bg: var(--papier);
       --bg-halo-1: transparent;
@@ -78,7 +73,6 @@
       --pill-border: var(--bleu-200);
     }
 
-    /* -------- Dark mode -------- */
     [data-theme="dark"] {
       --bg: var(--encre);
       --bg-halo-1: transparent;
@@ -111,9 +105,6 @@
       --pill-border: var(--bleu-800);
     }
 
-    /* =========================================================
-       BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -183,9 +174,6 @@
       border: 0;
     }
 
-    /* =========================================================
-       CARD BASE (identique à l'accueil)
-       ========================================================= */
     .card {
       position: relative;
       border-radius: var(--radius);
@@ -248,9 +236,6 @@
       background: var(--card-bg-soft);
     }
 
-    /* =========================================================
-       CONTENEUR (la grille de l'étude de cas est dans css/fiche-projet.css)
-       ========================================================= */
     .project-main {
       max-width: var(--max-width);
       margin: 0 auto;
@@ -259,7 +244,6 @@
       z-index: 1;
     }
 
-    /* Étiquettes : une ligne de texte, 13 px */
     .hero-tags {
       font-size: 13px;
       line-height: 1.5;
@@ -270,10 +254,6 @@
       color: var(--bleu-200);
     }
 
-
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       ========================================================= */
     .zoom-btn {
       position: absolute;
       inset: 0;
@@ -354,16 +334,10 @@
       outline-offset: 3px;
     }
 
-    /* Le fond de page ne defile plus quand la modale est ouverte */
     body.is-locked {
       overflow: hidden;
     }
 
-    /* =========================================================
-       RESPONSIVE
-       ========================================================= */
-
-    /* Écrans très larges / 4K : même traitement que l'accueil */
     @media (min-width: 1800px) {
       :root {
         --gap: 20px;
@@ -379,7 +353,6 @@
       }
     }
 
-    /* Mobile */
     @media (max-width: 720px) {
 
       .project-main {
@@ -387,9 +360,6 @@
       }
     }
 
-    /* =========================================================
-       REDUCED MOTION
-       ========================================================= */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -409,9 +379,6 @@
       }
     }
 
-    /* =========================================================
-   NAVIGATION ENTRE PROJETS (pager en bas de page)
-   ========================================================= */
     .project-pager {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -466,7 +433,6 @@
       color: var(--text);
     }
 
-    /* Responsive : sur mobile, on empile */
     @media (max-width: 720px) {
       .project-pager {
         grid-template-columns: 1fr;
@@ -481,9 +447,6 @@
 
 <body>
 
-  <!-- =============================================================
-       BARRE DE NAV STICKY : retour vers Réalisations, fil d’ariane, theme
-       ============================================================= -->
   <header class="site-header">
     <a class="brand" href="/" aria-label="Accueil, Brief &amp; Bold">
       <span class="brand-brief" aria-hidden="true">brief&amp;</span><span class="brand-bold" aria-hidden="true">BOLD</span>
@@ -512,11 +475,9 @@
     </button>
   </header>
 
-
   <main class="project-main" id="top">
     <div class="cs-grid">
 
-      <!-- ========== RANGÉE 1 · PRÉSENTATION ========== -->
       <article class="card cs-intro" aria-labelledby="hero-title">
         <p class="note-main">Festival SOUND :</p>
         <h1 class="cs-title" id="hero-title">
@@ -538,7 +499,6 @@
         </dl>
       </article>
 
-      <!-- ========== RANGÉE 1 · VISUEL PRINCIPAL ========== -->
       <div class="card cs-visual">
         <img class="cs-img" src="Images/sound_couverture.webp"
           alt="Présentation de l’identité visuelle du festival fictif SOUND : l’affiche A3 et le flyer côte à côte"
@@ -547,7 +507,6 @@
           aria-label="Agrandir l’image : présentation de l’identité visuelle du festival fictif SOUND"></button>
       </div>
 
-      <!-- ========== RANGÉE 2 · LE BRIEF ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="brief-title">
         <h2 class="cs-lead" id="brief-title">Une identité de festival électro, sans aucun des clichés du genre.</h2>
         <p class="cs-body">
@@ -556,7 +515,6 @@
         </p>
       </article>
 
-      <!-- ========== RANGÉE 2 · MA RÉPONSE ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="reponse-title">
         <h2 class="cs-reponse-title" id="reponse-title">ma réponse&nbsp;:</h2>
         <ol class="cs-steps">
@@ -569,7 +527,6 @@
         </ol>
       </article>
 
-      <!-- ========== RANGÉE 2 · LE RÉSULTAT ========== -->
       <article class="card cs-step cs-step--trio cs-result" aria-labelledby="resultat-title">
         <p class="cs-result-note">au final&nbsp;:</p>
         <h2 class="cs-result-title" id="resultat-title">Une direction graphique validée par un pro.</h2>
@@ -588,9 +545,6 @@
         <p class="sr-only">3 supports livrés</p>
       </article>
 
-      <!-- ========== RANGÉE 3 · LE SYSTÈME VISUEL ==========
-           Valeurs de la palette relevées sur le moodboard du projet.
-           Nuanciers et logos gardent leurs vraies couleurs dans les deux thèmes. -->
       <section class="card cs-method" aria-labelledby="systeme-title">
         <div class="cs-method-head">
           <h2 class="cs-label" id="systeme-title">Le système visuel</h2>
@@ -635,7 +589,6 @@
         </div>
       </section>
 
-      <!-- ========== RANGÉE 4 · GALERIE ========== -->
       <div class="cs-mosaic cs-mosaic--poster">
 
         <div class="card cs-media cs-media--dark cs-media--portrait">
@@ -658,8 +611,6 @@
 
       </div>
 
-      <!-- ========== RANGÉE 5 · LE FLYER RECTO / VERSO ==========
-           Format paysage exact des fichiers (1123 × 794) : rien n'est recadré. -->
       <section class="card cs-flyer" aria-labelledby="flyer-title">
         <div class="cs-method-head">
           <h2 class="cs-label" id="flyer-title">Le flyer</h2>
@@ -698,7 +649,6 @@
         </div>
       </section>
 
-      <!-- ========== RANGÉE 6 · APPEL À L'ACTION ========== -->
       <aside class="card cs-cta" aria-label="Me contacter">
         <div class="cs-cta-text">
           <p class="cs-cta-title">Besoin d'une identité qui vous ressemble&nbsp;?</p>
@@ -709,7 +659,6 @@
         </a>
       </aside>
 
-      <!-- ========== RANGÉE 6 · NAVIGATION ENTRE PROJETS ========== -->
       <nav class="project-pager" aria-label="Navigation entre les projets">
         <a href="/projet-trait-union" class="pager-link pager-prev">
           <span class="pager-text">
@@ -729,9 +678,6 @@
     </div>
   </main>
 
-  <!-- =============================================================
-       MODALE D’AGRANDISSEMENT
-       ============================================================= -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <p class="sr-only" id="lightbox-title">Image agrandie</p>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer l’image agrandie">
@@ -744,9 +690,6 @@
     <img class="lightbox-img" id="lightbox-img" src="" alt="" />
   </div>
 
-  <!-- =============================================================
-       FOOTER MINIMAL
-       ============================================================= -->
   <footer class="site-footer">
     <p class="footer-identity">Benjamin Bridanne, chargé de communication digitale</p>
     <div class="footer-links">
@@ -760,11 +703,6 @@
 
   <script>
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       Modale accessible : Echap, clic sur le fond, croix.
-       Le focus entre dans la modale puis revient au declencheur.
-       ========================================================= */
     (function () {
       const lightbox = document.getElementById('lightbox');
       const image = document.getElementById('lightbox-img');
@@ -807,7 +745,6 @@
 
       closeBtn.addEventListener('click', close);
 
-      /* Clic sur le fond assombri, jamais sur l’image elle-meme */
       lightbox.addEventListener('click', event => {
         if (event.target === lightbox) close();
       });
@@ -819,7 +756,6 @@
           close();
           return;
         }
-        /* La croix est le seul element focusable : le focus y reste */
         if (event.key === 'Tab') {
           event.preventDefault();
           closeBtn.focus();

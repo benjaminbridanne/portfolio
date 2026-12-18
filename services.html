@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Thème : clair par défaut, sombre seulement si le visiteur l'a choisi. Appliqué avant l'affichage. -->
   <script>
     try {
       if (localStorage.getItem('bb-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch { /* Stockage indisponible : thème clair par défaut. */ }
+    } catch {  }
   </script>
   <title>Services | Benjamin Bridanne</title>
   <meta name="description"
@@ -28,9 +27,6 @@
   <link rel="preload" href="fonts/mona-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/marque.css" />
   <style>
-    /* =========================================================
-       TOKENS DE LA PAGE (mise en page : css/services.css)
-       ========================================================= */
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --ease: cubic-bezier(.2, .8, .2, 1);
@@ -48,7 +44,6 @@
       --blue-ink: var(--bleu-fonce);
       --accent: var(--bleu);
 
-      /* Fond des visuels et du bandeau « Comment ça se passe » */
       --svc-fond: #F3F5F9;
       --svc-tag-bg: var(--bleu-pale);
       --svc-tag-text: var(--bleu-700);
@@ -71,9 +66,6 @@
       --svc-gris: var(--bleu-700);
     }
 
-    /* =========================================================
-       BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -196,7 +188,6 @@
 
   <main class="svc-grid">
 
-    <!-- ============ INTRODUCTION : présentation (7/12) et services combinés (5/12) ============ -->
     <div class="svc-intro">
       <header class="card svc-hero">
         <p class="note-main svc-note-40">ce que je fais&nbsp;:</p>
@@ -244,14 +235,12 @@
       </section>
     </div>
 
-    <!-- ============ SÉLECTEUR DE SERVICES : onglets (js/site.js) ============ -->
     <section class="svc-picker" aria-labelledby="services-titre">
       <div class="svc-section-head" id="services">
         <h2 class="svc-section-title" id="services-titre">De quoi avez-vous besoin&nbsp;?</h2>
         <p class="note-main svc-section-note">un clic, et vous voyez tout</p>
       </div>
 
-      <!-- Sans JavaScript : sommaire de liens vers les panneaux affichés en liste -->
       <nav class="svc-tabs" data-svc-tabs aria-labelledby="services-titre">
         <a class="svc-tab" id="onglet-graphisme" href="#graphisme" data-umami-event="onglet-graphisme">
           <span class="svc-tab-num">01</span>
@@ -287,7 +276,6 @@
 
       <div class="svc-panels">
 
-        <!-- 01 GRAPHISME -->
         <section class="card svc-panel" id="graphisme" aria-labelledby="graphisme-titre">
           <div class="svc-visual">
             <div class="svc-visual-inner svc-visual--graphisme">
@@ -322,7 +310,6 @@
           </div>
         </section>
 
-        <!-- 02 IDENTITÉ VISUELLE -->
         <section class="card svc-panel" id="identite-visuelle" aria-labelledby="identite-visuelle-titre">
           <div class="svc-visual">
             <div class="svc-visual-inner svc-visual--identite">
@@ -355,7 +342,6 @@
           </div>
         </section>
 
-        <!-- 03 RÉSEAUX SOCIAUX -->
         <section class="card svc-panel" id="reseaux-sociaux" aria-labelledby="reseaux-sociaux-titre">
           <div class="svc-visual">
             <div class="svc-visual-inner svc-visual--reseaux">
@@ -392,7 +378,6 @@
           </div>
         </section>
 
-        <!-- 04 SITES WEB -->
         <section class="card svc-panel" id="sites-web" aria-labelledby="sites-web-titre">
           <div class="svc-visual">
             <div class="svc-visual-inner svc-visual--sites">
@@ -431,7 +416,6 @@
           </div>
         </section>
 
-        <!-- 05 CAMPAGNE DE FINANCEMENT -->
         <section class="card svc-panel" id="campagne-de-financement" aria-labelledby="campagne-de-financement-titre">
           <div class="svc-visual">
             <div class="svc-visual-inner svc-visual--campagne">
@@ -468,7 +452,6 @@
           </div>
         </section>
 
-        <!-- 06 MONTAGE VIDÉO -->
         <section class="card svc-panel" id="montage-video" aria-labelledby="montage-video-titre">
           <div class="svc-visual">
             <div class="svc-visual-inner svc-visual--video">
@@ -505,7 +488,6 @@
       </div>
     </section>
 
-    <!-- ============ COMMENT ÇA SE PASSE ============ -->
     <section class="svc-steps" aria-labelledby="etapes-titre">
       <h2 class="svc-steps-title" id="etapes-titre">Comment ça se passe</h2>
       <ol class="svc-steps-list">
@@ -533,7 +515,6 @@
       </ol>
     </section>
 
-    <!-- ============ APPEL À L'ACTION ============ -->
     <section class="svc-cta" id="contact" aria-labelledby="contact-titre">
       <div>
         <p class="note-main svc-note-40 svc-cta-note">30 minutes suffisent&nbsp;:</p>

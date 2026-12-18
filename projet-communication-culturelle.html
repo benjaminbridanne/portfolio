@@ -4,11 +4,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Thème : clair par défaut, sombre seulement si le visiteur l'a choisi. Appliqué avant l'affichage. -->
   <script>
     try {
       if (localStorage.getItem('bb-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    } catch { /* Stockage indisponible : thème clair par défaut. */ }
+    } catch {  }
   </script>
   <title>Médiathèque de Saint-Nazaire | Projet de Benjamin Bridanne</title>
   <meta name="description"
@@ -29,9 +28,6 @@
   <link rel="preload" href="fonts/mona-sans-expanded-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/marque.css" />
   <style>
-    /* =========================================================
-       TOKENS (identiques à l'accueil : cohérence stricte)
-       ========================================================= */
     :root {
       --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --radius: 22px;
@@ -47,7 +43,6 @@
       --sun-moon: var(--bleu-200);
     }
 
-    /* -------- Light mode -------- */
     [data-theme="light"] {
       --bg: var(--papier);
       --bg-halo-1: transparent;
@@ -83,7 +78,6 @@
       --pill-border: var(--bleu-200);
     }
 
-    /* -------- Dark mode -------- */
     [data-theme="dark"] {
       --bg: var(--encre);
       --bg-halo-1: transparent;
@@ -119,9 +113,6 @@
       --pill-border: var(--bleu-800);
     }
 
-    /* =========================================================
-       BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -191,9 +182,6 @@
       border: 0;
     }
 
-    /* =========================================================
-       CARD BASE (identique à l'accueil)
-       ========================================================= */
     .card {
       position: relative;
       border-radius: var(--radius);
@@ -256,9 +244,6 @@
       background: var(--card-bg-soft);
     }
 
-    /* =========================================================
-       CONTENEUR (la grille de l'étude de cas est dans css/fiche-projet.css)
-       ========================================================= */
     .project-main {
       max-width: var(--max-width);
       margin: 0 auto;
@@ -267,7 +252,6 @@
       z-index: 1;
     }
 
-    /* Étiquettes : une ligne de texte, 13 px */
     .hero-tags {
       font-size: 13px;
       line-height: 1.5;
@@ -278,8 +262,6 @@
       color: var(--bleu-200);
     }
 
-
-    /* Bouton pose sur le visuel : lisible dans les deux themes */
     .hero-action {
       position: absolute;
       bottom: 16px;
@@ -316,9 +298,6 @@
       outline-offset: 3px;
     }
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       ========================================================= */
     .zoom-btn {
       position: absolute;
       inset: 0;
@@ -399,16 +378,10 @@
       outline-offset: 3px;
     }
 
-    /* Le fond de page ne defile plus quand la modale est ouverte */
     body.is-locked {
       overflow: hidden;
     }
 
-    /* =========================================================
-       RESPONSIVE
-       ========================================================= */
-
-    /* Écrans très larges / 4K : même traitement que l'accueil */
     @media (min-width: 1800px) {
       :root {
         --gap: 20px;
@@ -424,7 +397,6 @@
       }
     }
 
-    /* Mobile */
     @media (max-width: 720px) {
 
       .project-main {
@@ -432,9 +404,6 @@
       }
     }
 
-    /* =========================================================
-   NAVIGATION ENTRE PROJETS (pager en bas de page)
-   ========================================================= */
     .project-pager {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -489,16 +458,12 @@
       color: var(--text);
     }
 
-    /* Responsive : sur mobile, on empile */
     @media (max-width: 720px) {
       .project-pager {
         grid-template-columns: 1fr;
       }
     }
 
-    /* =========================================================
-       REDUCED MOTION
-       ========================================================= */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -511,7 +476,6 @@
         scroll-behavior: auto;
       }
 
-      /* Aucune transformation non essentielle */
       .card:hover,
       .hero-action:hover,
       .pager-link:hover {
@@ -527,9 +491,6 @@
 
 <body>
 
-  <!-- =============================================================
-       BARRE DE NAV STICKY : retour vers Réalisations, fil d’ariane, theme
-       ============================================================= -->
   <header class="site-header">
     <a class="brand" href="/" aria-label="Accueil, Brief &amp; Bold">
       <span class="brand-brief" aria-hidden="true">brief&amp;</span><span class="brand-bold" aria-hidden="true">BOLD</span>
@@ -561,7 +522,6 @@
   <main class="project-main" id="top">
     <div class="cs-grid">
 
-      <!-- ========== RANGÉE 1 · PRÉSENTATION ========== -->
       <article class="card cs-intro" aria-labelledby="hero-title">
         <p class="note-main">la médiathèque de Saint-Nazaire :</p>
         <h1 class="cs-title" id="hero-title">
@@ -586,7 +546,6 @@
         </dl>
       </article>
 
-      <!-- ========== RANGÉE 1 · VISUEL PRINCIPAL ET AGENDA ========== -->
       <div class="card cs-visual">
         <img class="cs-img" src="Images/culturelle_couverture.webp"
           alt="Agenda culturel de la médiathèque de Saint-Nazaire, couverture et pages intérieures ouvertes sur l’édito"
@@ -595,7 +554,6 @@
           aria-label="Agrandir l’image : agenda culturel de la médiathèque de Saint-Nazaire"></button>
       </div>
 
-      <!-- ========== RANGÉE 2 · LE DÉFI ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="defi-title">
         <h2 class="cs-lead" id="defi-title">Ateliers, rencontres, expositions jeunesse&nbsp;: chaque événement peinait à trouver son public.</h2>
         <p class="cs-body">
@@ -604,7 +562,6 @@
         </p>
       </article>
 
-      <!-- ========== RANGÉE 2 · MA RÉPONSE ========== -->
       <article class="card cs-step cs-step--trio" aria-labelledby="reponse-title">
         <h2 class="cs-reponse-title" id="reponse-title">ma réponse&nbsp;:</h2>
         <ol class="cs-steps">
@@ -616,7 +573,6 @@
         </ol>
       </article>
 
-      <!-- ========== RANGÉE 2 · RÉSULTATS ========== -->
       <article class="card cs-step cs-step--trio cs-result" aria-labelledby="resultats-title">
         <p class="cs-result-note">au final&nbsp;:</p>
         <h2 class="cs-result-title" id="resultats-title">Résultats</h2>
@@ -633,7 +589,6 @@
         <p class="sr-only">+107 % d’engagement sur Instagram</p>
       </article>
 
-      <!-- ========== RANGÉE 3 · RETOUR DE LA STRUCTURE ========== -->
       <figure class="card cs-quote">
         <svg class="cs-quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
@@ -648,7 +603,6 @@
         </blockquote>
       </figure>
 
-      <!-- ========== RANGÉE 3 · SUPPORTS ========== -->
       <div class="card cs-poster">
         <img class="cs-img" src="Images/culturelle_jeu.webp"
           alt="Affiche de la médiathèque pour une séance de jeu en réalité virtuelle" width="2536" height="3602"
@@ -680,7 +634,6 @@
           aria-label="Agrandir l’image : flyer de présentation de la médiathèque Henri Tanyères, horaires, services et contact"></button>
       </div>
 
-      <!-- ========== RANGÉE 4 · APPEL À L'ACTION ========== -->
       <aside class="card cs-cta" aria-label="Me contacter">
         <div class="cs-cta-text">
           <p class="cs-cta-title">Vos événements méritent plus de public&nbsp;?</p>
@@ -691,7 +644,6 @@
         </a>
       </aside>
 
-      <!-- ========== RANGÉE 4 · NAVIGATION ENTRE PROJETS ========== -->
       <nav class="project-pager" aria-label="Navigation entre les projets">
         <a href="/projet-zig" class="pager-link pager-prev">
           <span class="pager-text">
@@ -711,9 +663,6 @@
     </div>
   </main>
 
-  <!-- =============================================================
-       MODALE D’AGRANDISSEMENT
-       ============================================================= -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <p class="sr-only" id="lightbox-title">Image agrandie</p>
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fermer l’image agrandie">
@@ -726,9 +675,6 @@
     <img class="lightbox-img" id="lightbox-img" src="" alt="" />
   </div>
 
-  <!-- =============================================================
-       FOOTER MINIMAL
-       ============================================================= -->
   <footer class="site-footer">
     <p class="footer-identity">Benjamin Bridanne, chargé de communication digitale</p>
     <div class="footer-links">
@@ -742,11 +688,6 @@
 
   <script>
 
-    /* =========================================================
-       AGRANDISSEMENT DES IMAGES
-       Modale accessible : Echap, clic sur le fond, croix.
-       Le focus entre dans la modale puis revient au declencheur.
-       ========================================================= */
     (function () {
       const lightbox = document.getElementById('lightbox');
       const image = document.getElementById('lightbox-img');
@@ -789,7 +730,6 @@
 
       closeBtn.addEventListener('click', close);
 
-      /* Clic sur le fond assombri, jamais sur l’image elle-meme */
       lightbox.addEventListener('click', event => {
         if (event.target === lightbox) close();
       });
@@ -801,7 +741,6 @@
           close();
           return;
         }
-        /* La croix est le seul element focusable : le focus y reste */
         if (event.key === 'Tab') {
           event.preventDefault();
           closeBtn.focus();
