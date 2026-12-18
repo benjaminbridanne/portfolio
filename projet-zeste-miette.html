@@ -750,6 +750,26 @@
         height: auto;
       }
     }
+
+    /* ===== Maquette refonte galerie ===== */
+    .zm-gallery .zm-chapter { grid-column: 1 / -1; display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding: 28px 6px 4px; }
+    .zm-gallery .zm-chapter .cs-label { margin:0; }
+    .zm-gallery .card.zm-g-hero { grid-column: span 12; aspect-ratio: 16 / 9; height:auto; }
+    .zm-gallery .zm-g-7 { grid-column: span 7; height: 440px; }
+    .zm-gallery .zm-g-5 { grid-column: span 5; height: 440px; }
+    .zm-gallery .zm-g-5b { grid-column: span 5; height: 400px; }
+    .zm-gallery .zm-g-7b { grid-column: span 7; height: 400px; }
+    .zm-gallery .zm-g-4 { grid-column: span 4; height: 560px; }
+    .zm-gallery .card.zm-kraft { background:#C39B72; }
+    .zm-gallery .cs-img.zm-fit-cover { object-fit: cover; }
+    .zm-gallery .cs-img.zm-fit-contain { object-fit: contain; }
+    .zm-gallery .cs-img.zm-fit-top { object-fit: cover; object-position: top; }
+    @media (max-width: 1100px) {
+      .zm-gallery .zm-g-7, .zm-gallery .zm-g-5, .zm-gallery .zm-g-5b, .zm-gallery .zm-g-7b { grid-column: 1 / -1; height:auto; aspect-ratio: 16/10; }
+      .zm-gallery .zm-g-4 { grid-column: span 6; height: 480px; }
+      .zm-gallery .zm-chapter { flex-direction:column; gap:4px; }
+    }
+    @media (max-width: 720px) { .zm-gallery .zm-g-4 { grid-column: 1 / -1; } }
   </style>
   <link rel="stylesheet" href="css/site-pages.css" />
   <link rel="stylesheet" href="css/commun.css" />
@@ -952,48 +972,61 @@
 
       <div class="cs-mosaic zm-gallery" id="applications">
 
-        <div class="card cs-media zm-media--a zm-media--sheet">
-          <img class="cs-img cs-img--contain" src="Images/zeste-miette-etiquettes.webp"
-            alt="Les trois étiquettes de sachet : citron et pavot, chocolat et fleur de sel, orange et amande"
-            width="1700" height="742" loading="lazy" decoding="async" />
-          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-etiquettes.webp"
-            aria-label="Agrandir les trois étiquettes de sachet"></button>
+        <header class="zm-chapter">
+          <h2 class="cs-label">En boutique</h2>
+          <p class="cs-method-sub">Sachet kraft, étiquette 70 × 100 mm, sticker de fermeture et carte glissée dans le coffret</p>
+        </header>
+
+        <div class="card cs-media zm-g-hero">
+          <img class="cs-img zm-fit-cover" src="Images/zeste-miette-mockup-sachets.webp" alt="Les trois sachets kraft Zeste &amp; Miette avec leurs étiquettes et stickers de fermeture" width="1600" height="900" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-mockup-sachets.webp" aria-label="Agrandir : Les trois sachets en situation"></button>
+          <span class="cs-media-label" aria-hidden="true">Les trois sachets en situation</span>
+        </div>
+
+        <div class="card cs-media zm-g-7 zm-kraft">
+          <img class="cs-img zm-fit-contain" src="Images/zeste-miette-etiquettes.webp" alt="Les trois étiquettes de sachet : citron et pavot, chocolat et fleur de sel, orange et amande" width="1800" height="1100" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-etiquettes.webp" aria-label="Agrandir : Étiquettes de sachet, 70 × 100 mm"></button>
           <span class="cs-media-label" aria-hidden="true">Étiquettes de sachet, 70 × 100 mm</span>
         </div>
 
-        <div class="card cs-media zm-media--a-side">
-          <img class="cs-img cs-img--top" src="Images/zeste-miette-affiche-a3.webp"
-            alt="Affiche A3 de la journée dégustation : On vous garde une miette ?" width="1000" height="1413"
-            loading="lazy" decoding="async" />
-          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-affiche-a3.webp"
-            aria-label="Agrandir l’affiche A3 de la journée dégustation"></button>
-          <span class="cs-media-label" aria-hidden="true">Affiche A3</span>
+        <div class="card cs-media zm-g-5">
+          <img class="cs-img zm-fit-cover" src="Images/zeste-miette-mockup-ambiance.webp" alt="Sachet citron et pavot posé sur une table, entouré de biscuits, citron, orange, chocolat et amandes" width="1600" height="1067" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-mockup-ambiance.webp" aria-label="Agrandir : Mise en situation"></button>
+          <span class="cs-media-label" aria-hidden="true">Mise en situation</span>
         </div>
 
-        <div class="card cs-media zm-media--b zm-media--sheet">
-          <img class="cs-img cs-img--contain" src="Images/zeste-miette-carte-remerciement.webp"
-            alt="Carte de remerciement A6 : recto cacao et deux versos crème" width="1400" height="604"
-            loading="lazy" decoding="async" />
-          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-carte-remerciement.webp"
-            aria-label="Agrandir la carte de remerciement A6"></button>
+        <div class="card cs-media zm-g-5b zm-kraft">
+          <img class="cs-img zm-fit-contain" src="Images/zeste-miette-dos-fermeture.webp" alt="Dos d'étiquette avec ingrédients et valeurs nutritionnelles, et les trois stickers de fermeture" width="1800" height="1100" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-dos-fermeture.webp" aria-label="Agrandir : Dos d'étiquette et stickers de fermeture"></button>
+          <span class="cs-media-label" aria-hidden="true">Dos d'étiquette et stickers de fermeture</span>
+        </div>
+
+        <div class="card cs-media zm-g-7b zm-kraft">
+          <img class="cs-img zm-fit-contain" src="Images/zeste-miette-carte-remerciement.webp" alt="Carte de remerciement A6 : recto cacao et deux versos crème" width="2000" height="1100" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-carte-remerciement.webp" aria-label="Agrandir : Carte de remerciement A6"></button>
           <span class="cs-media-label" aria-hidden="true">Carte de remerciement A6</span>
         </div>
 
-        <div class="card cs-media zm-media--b-side">
-          <img class="cs-img cs-img--top" src="Images/zeste-miette-post-cacao.webp"
-            alt="Publication Instagram 1080 × 1350 sur fond cacao annonçant la journée dégustation" width="800"
-            height="1000" loading="lazy" decoding="async" />
-          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-post-cacao.webp"
-            aria-label="Agrandir la publication Instagram sur fond cacao"></button>
+        <header class="zm-chapter">
+          <h2 class="cs-label">Journée dégustation</h2>
+          <p class="cs-method-sub">Une même annonce déclinée en affiche, publication et story</p>
+        </header>
+
+        <div class="card cs-media zm-g-4">
+          <img class="cs-img zm-fit-top" src="Images/zeste-miette-affiche-a3.webp" alt="Affiche A3 de la journée dégustation : On vous garde une miette ?" width="1000" height="1413" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-affiche-a3.webp" aria-label="Agrandir : Affiche A3"></button>
+          <span class="cs-media-label" aria-hidden="true">Affiche A3</span>
+        </div>
+
+        <div class="card cs-media zm-g-4">
+          <img class="cs-img zm-fit-top" src="Images/zeste-miette-post-cacao.webp" alt="Publication Instagram 4:5 sur papier kraft : trois biscuits aux couleurs des recettes" width="800" height="1000" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-post-cacao.webp" aria-label="Agrandir : Publication 4:5"></button>
           <span class="cs-media-label" aria-hidden="true">Publication 4:5</span>
         </div>
 
-        <div class="card cs-media zm-media--b-side">
-          <img class="cs-img cs-img--top" src="Images/zeste-miette-story.webp"
-            alt="Story 1080 × 1920 sur fond jaune : 17 avril, journée dégustation" width="720" height="1280"
-            loading="lazy" decoding="async" />
-          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-story.webp"
-            aria-label="Agrandir la story sur fond jaune"></button>
+        <div class="card cs-media zm-g-4">
+          <img class="cs-img zm-fit-top" src="Images/zeste-miette-story.webp" alt="Story 9:16 : 17 avril, journée dégustation" width="720" height="1280" loading="lazy" decoding="async" />
+          <button type="button" class="zoom-btn" data-zoom-src="Images/zeste-miette-story.webp" aria-label="Agrandir : Story 9:16"></button>
           <span class="cs-media-label" aria-hidden="true">Story 9:16</span>
         </div>
 
